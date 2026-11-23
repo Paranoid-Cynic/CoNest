@@ -10,7 +10,6 @@ import Home from '../pages/public/Home.jsx'
 import Login from '../pages/public/Login.jsx'
 import NotFound from '../pages/public/NotFound.jsx'
 import Register from '../pages/public/Register.jsx'
-import Services from '../pages/public/Services.jsx'
 import WorkerRegistration from '../pages/public/WorkerRegistration.jsx'
 import WorkerDashboard from '../pages/worker/WorkerDashboard.jsx'
 
@@ -21,7 +20,6 @@ function AppRoutes() {
         <Route element={<PublicLayout />}>
           <Route index element={<Home />} />
           <Route path="about" element={<About />} />
-          <Route path="services" element={<Services />} />
           <Route path="login" element={<Login />} />
           <Route path="register" element={<Register />} />
           <Route path="worker-registration" element={<WorkerRegistration />} />

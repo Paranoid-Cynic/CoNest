@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { House, Menu, X } from 'lucide-react'
 import PrimaryButton from '../common/PrimaryButton.jsx'
 import './Navbar.css'
@@ -7,6 +7,8 @@ import './Navbar.css'
 function SiteNavbar() {
   const [scrolled, setScrolled] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
+  const location = useLocation()
+  const navigate = useNavigate()
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 12)
@@ -16,6 +18,15 @@ function SiteNavbar() {
   }, [])
 
   const closeMenu = () => setMenuOpen(false)
+  const handleExploreServices = (event) => {
+    closeMenu()
+    if (location.pathname === '/') {
+      event.preventDefault()
+      document.getElementById('services')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    } else {
+      navigate('/#services')
+    }
+  }
 
   return (
     <nav className={`site-navbar${scrolled ? ' is-scrolled' : ''}${menuOpen ? ' navbar-menu-open' : ''}`}>
@@ -26,7 +37,7 @@ function SiteNavbar() {
         </Link>
         <div className="navbar-links">
           <Link to="/" onClick={closeMenu}>Home</Link>
-          <Link to="/services" onClick={closeMenu}>Explore Services</Link>
+          <Link to="/#services" onClick={handleExploreServices}>Explore Services</Link>
           <a href="/#how-it-works" onClick={closeMenu}>How It Works</a>
           <Link to="/about" onClick={closeMenu}>About Us</Link>
           <Link to="/join-as-worker" onClick={closeMenu}>Become a Worker</Link>

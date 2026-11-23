@@ -18,10 +18,10 @@ function SiteFooter() {
             <p>Trusted Hands. Stronger Communities.</p>
           </div>
           <FooterColumn title="Platform" links={[
-            ['Home', '/'], ['About Us', '/about'], ['Explore Services', '/services'], ['How It Works', '/#how-it-works'],
+            ['Home', '/'], ['About Us', '/about'], ['Explore Services', '/#services'], ['How It Works', '/#how-it-works'],
           ]} />
           <FooterColumn title="For Customers" links={[
-            ['Browse Services', '/services'], ['Login', '/login'], ['Register', '/register'],
+            ['Browse Services', '/#services'], ['Login', '/login'], ['Register', '/register'],
           ]} />
           <FooterColumn title="For Workers" links={[
             ['Become a Worker', '/join-as-worker'], ['Worker Login', '/login'],
