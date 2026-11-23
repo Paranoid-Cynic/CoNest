@@ -1,12 +1,12 @@
-import { BadgeCheck, HandCoins, HeartHandshake, ShieldPlus } from 'lucide-react'
+import { HandCoins, HeartHandshake, UsersRound } from 'lucide-react'
 import SectionHeading from '../common/SectionHeading.jsx'
 import './WhyChooseUs.css'
 
 const features = [
-  { icon: BadgeCheck, title: 'Verified Professionals', text: 'Every worker goes through an appropriate verification process.' },
+  { icon: UsersRound, title: 'Expertise Within Reach', text: 'Connecting households with skilled professionals in their local communities, making the right expertise easily accessible.' },
   { icon: HandCoins, title: 'Fair Opportunities', text: 'Transparent job allocation and fair earning opportunities for workers.' },
   { icon: HeartHandshake, title: 'Community-Owned Approach', text: 'A cooperative model that encourages shared responsibility and community growth.' },
-  { icon: ShieldPlus, title: 'Worker Welfare', text: 'Support for worker welfare, benefits and insurance programmes.' },
+  { icon: HeartHandshake, title: 'Stronger Together', text: 'Building a supportive cooperative community where workers can grow, contribute and thrive.' },
 ]
 
 function WhyChooseUs() {
