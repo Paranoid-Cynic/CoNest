@@ -58,7 +58,7 @@ function Register() {
       if (error.response?.data?.message) {
         setServerError(error.response.data.message)
       } else if (error.request) {
-        setServerError('Registration service is unavailable. Please try again.')
+        setServerError('Unable to reach the CoNest server. Please make sure the backend is running and try again.')
       } else {
         setServerError(error.message || 'Unable to create your account. Please try again.')
       }
