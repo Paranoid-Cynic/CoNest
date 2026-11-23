@@ -18,6 +18,18 @@ function SiteNavbar() {
   }, [])
 
   const closeMenu = () => setMenuOpen(false)
+  const handleHome = (event) => {
+    closeMenu()
+    if (location.pathname === '/') {
+      event.preventDefault()
+      window.scrollTo({ top: 0, behavior: 'smooth' })
+    } else {
+      navigate('/')
+      window.requestAnimationFrame(() => {
+        window.scrollTo({ top: 0, behavior: 'smooth' })
+      })
+    }
+  }
   const handleExploreServices = (event) => {
     closeMenu()
     if (location.pathname === '/') {
@@ -36,7 +48,7 @@ function SiteNavbar() {
           <span>CoNest</span>
         </Link>
         <div className="navbar-links">
-          <Link to="/" onClick={closeMenu}>Home</Link>
+          <Link to="/" onClick={handleHome}>Home</Link>
           <Link to="/#services" onClick={handleExploreServices}>Explore Services</Link>
           <a href="/#how-it-works" onClick={closeMenu}>How It Works</a>
           <Link to="/about" onClick={closeMenu}>About Us</Link>

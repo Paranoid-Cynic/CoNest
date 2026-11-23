@@ -7,7 +7,9 @@ async function connectDB() {
     throw new Error('MONGO_URI is required. Set it in backend/.env before starting the API.')
   }
 
-  await mongoose.connect(MONGO_URI)
+  await mongoose.connect(MONGO_URI, {
+    maxPoolSize: 10,
+  })
   console.log('MongoDB connected')
 }
 

@@ -12,6 +12,8 @@ import NotFound from '../pages/public/NotFound.jsx'
 import Register from '../pages/public/Register.jsx'
 import WorkerRegistration from '../pages/public/WorkerRegistration.jsx'
 import WorkerDashboard from '../pages/worker/WorkerDashboard.jsx'
+import CustomerHomepage from '../pages/customer/CustomerHomepage.jsx'
+import ProtectedRoute from '../components/auth/ProtectedRoute.jsx'
 
 function AppRoutes() {
   return (
@@ -25,19 +27,31 @@ function AppRoutes() {
           <Route path="worker-registration" element={<WorkerRegistration />} />
           <Route path="join-as-worker" element={<WorkerRegistration />} />
         </Route>
-        <Route element={<CustomerLayout />} path="customer">
-          <Route index element={<Navigate replace to="dashboard" />} />
-          <Route element={<CustomerDashboard />} path="dashboard" />
+        <Route element={<ProtectedRoute roles={['customer']} />}>
+          <Route path="homepage" element={<CustomerHomepage />} />
         </Route>
-        <Route element={<WorkerLayout />} path="worker">
-          <Route index element={<Navigate replace to="dashboard" />} />
-          <Route element={<WorkerDashboard />} path="dashboard" />
+        <Route element={<ProtectedRoute roles={['customer']} />}>
+          <Route element={<CustomerLayout />} path="customer">
+            <Route index element={<Navigate replace to="dashboard" />} />
+            <Route element={<CustomerDashboard />} path="dashboard" />
+          </Route>
         </Route>
-        <Route element={<AdminLayout />} path="society-admin">
-          <Route index element={<Navigate replace to="dashboard" />} />
-          <Route element={<AdminDashboard />} path="dashboard" />
+        <Route element={<ProtectedRoute roles={['worker']} />}>
+          <Route element={<WorkerLayout />} path="worker">
+            <Route index element={<Navigate replace to="dashboard" />} />
+            <Route element={<WorkerDashboard />} path="dashboard" />
+          </Route>
         </Route>
-        <Route element={<Navigate replace to="/society-admin/dashboard" />} path="admin" />
+        <Route element={<ProtectedRoute roles={['admin']} />}>
+          <Route element={<AdminLayout />} path="society-admin">
+            <Route index element={<Navigate replace to="dashboard" />} />
+            <Route element={<AdminDashboard />} path="dashboard" />
+          </Route>
+          <Route element={<AdminLayout />} path="admin">
+            <Route index element={<Navigate replace to="dashboard" />} />
+            <Route element={<AdminDashboard />} path="dashboard" />
+          </Route>
+        </Route>
         <Route element={<NotFound />} path="*" />
       </Routes>
     </BrowserRouter>

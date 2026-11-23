@@ -16,6 +16,10 @@ function Home() {
       window.requestAnimationFrame(() => {
         document.getElementById(sectionId)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
       })
+    } else {
+      window.requestAnimationFrame(() => {
+        window.scrollTo({ top: 0, behavior: 'smooth' })
+      })
     }
 
     const elements = document.querySelectorAll('.reveal')

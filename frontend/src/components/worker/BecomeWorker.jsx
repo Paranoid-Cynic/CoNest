@@ -1,11 +1,11 @@
-import { CalendarDays, CircleDollarSign, HeartHandshake, BriefcaseBusiness, ArrowUpRight } from 'lucide-react'
+import { CalendarDays, HeartHandshake, BriefcaseBusiness, ArrowUpRight } from 'lucide-react'
 import PrimaryButton from '../common/PrimaryButton.jsx'
 import './BecomeWorker.css'
 
 const benefits = [
   { icon: BriefcaseBusiness, text: 'Access service opportunities' },
   { icon: CalendarDays, text: 'Manage your work schedule' },
-  { icon: CircleDollarSign, text: 'Track your earnings' },
+  { icon: BriefcaseBusiness, text: 'Be Your Own Boss' },
   { icon: HeartHandshake, text: 'Become part of a cooperative community' },
 ]
 

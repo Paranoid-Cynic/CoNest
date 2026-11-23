@@ -18,10 +18,6 @@ function HeroSection() {
             <PrimaryButton href="#services">Explore Services</PrimaryButton>
             <PrimaryButton to="/join-as-worker" variant="secondary" showArrow={false}>Join as a Worker</PrimaryButton>
           </div>
-          <div className="hero-trust">
-            <div className="trust-avatars"><span>A</span><span>M</span><span>R</span></div>
-            <div><strong>Built around people</strong><small>Local, cooperative, reliable</small></div>
-          </div>
         </div>
 
         <div className="hero-visual reveal" aria-label="CoNest service community preview">
