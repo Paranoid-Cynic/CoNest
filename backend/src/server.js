@@ -1,0 +1,33 @@
+const path = require('node:path')
+const cors = require('cors')
+const dotenv = require('dotenv')
+const express = require('express')
+const mongoose = require('mongoose')
+const connectDB = require('./config/db')
+
+dotenv.config({ path: path.resolve(__dirname, '../.env') })
+
+const app = express()
+const port = Number(process.env.PORT || 5000)
+
+app.use(cors({ origin: process.env.CLIENT_URL || 'http://localhost:5173' }))
+app.use(express.json())
+
+app.get('/api/health', (req, res) => {
+  const database = mongoose.connection.readyState === 1 ? 'connected' : 'disconnected'
+  const status = database === 'connected' ? 'ok' : 'unavailable'
+
+  res.status(database === 'connected' ? 200 : 503).json({ status, database })
+})
+
+async function startServer() {
+  await connectDB()
+  app.listen(port, () => {
+    console.log(`API server listening on port ${port}`)
+  })
+}
+
+startServer().catch((error) => {
+  console.error('Unable to start API server:', error.message)
+  process.exitCode = 1
+})

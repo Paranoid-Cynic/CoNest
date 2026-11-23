@@ -1,0 +1,11 @@
+#root {
+  min-height: 100vh;
+}
+
+.placeholder-panel {
+  max-width: 720px;
+  border: 1px solid #e3e9e4;
+  border-radius: 1rem;
+  background: #fff;
+  box-shadow: 0 1rem 2.5rem rgba(35, 49, 44, 0.06);
+}
