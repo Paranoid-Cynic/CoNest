@@ -5,6 +5,7 @@ const express = require('express')
 const mongoose = require('mongoose')
 const connectDB = require('./config/db')
 const authRoutes = require('./routes/authRoutes')
+const workerRoutes = require('./routes/workerRoutes')
 
 dotenv.config({ path: path.resolve(__dirname, '../.env') })
 
@@ -28,6 +29,7 @@ app.use(cors({
 }))
 app.use(express.json())
 app.use('/api/auth', authRoutes)
+app.use('/api/workers', workerRoutes)
 
 app.get('/api/health', (req, res) => {
   const database = mongoose.connection.readyState === 1 ? 'connected' : 'disconnected'

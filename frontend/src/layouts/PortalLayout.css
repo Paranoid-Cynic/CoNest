@@ -1,0 +1,163 @@
+.portal-header {
+  position: relative;
+  z-index: 3;
+  border-bottom: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.96);
+}
+
+.portal-header-inner {
+  min-height: 76px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.portal-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--ink);
+  font-size: 1.02rem;
+  font-weight: 850;
+  white-space: nowrap;
+}
+
+.portal-brand-mark {
+  display: grid;
+  width: 36px;
+  height: 36px;
+  place-items: center;
+  border-radius: 12px;
+  background: var(--violet);
+  color: #fff;
+  font-size: 0.9rem;
+}
+
+.portal-brand small {
+  display: block;
+  margin-top: 1px;
+  color: var(--muted);
+  font-size: 0.68rem;
+  font-weight: 600;
+}
+
+.portal-menu {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+
+.portal-nav {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.portal-nav-link {
+  padding: 10px 12px;
+  border-radius: 10px;
+  color: var(--muted) !important;
+  font-size: 0.84rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.portal-nav-link:hover,
+.portal-nav-link.active {
+  background: #f3f1ff;
+  color: var(--violet) !important;
+}
+
+.portal-account {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding-left: 18px;
+  border-left: 1px solid var(--line);
+}
+
+.portal-account-name {
+  max-width: 180px;
+  overflow: hidden;
+  color: var(--ink);
+  font-size: 0.82rem;
+  font-weight: 750;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.portal-logout,
+.portal-menu-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.portal-logout:hover {
+  color: #a44d3a;
+}
+
+.portal-menu-toggle {
+  display: none;
+  width: 42px;
+  height: 42px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+
+.portal-nav-link:focus-visible,
+.portal-logout:focus-visible,
+.portal-menu-toggle:focus-visible {
+  outline: 3px solid rgba(87, 80, 168, 0.35);
+  outline-offset: 3px;
+}
+
+@media (max-width: 760px) {
+  .portal-header-inner {
+    min-height: 68px;
+    flex-wrap: wrap;
+    gap: 0;
+  }
+
+  .portal-menu-toggle {
+    display: inline-flex;
+  }
+
+  .portal-menu {
+    display: none;
+    width: 100%;
+    padding: 8px 0 16px;
+    align-items: stretch;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .portal-menu.is-open {
+    display: flex;
+  }
+
+  .portal-nav {
+    align-items: stretch;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .portal-nav-link {
+    padding: 11px 12px;
+  }
+
+  .portal-account {
+    justify-content: space-between;
+    padding: 14px 0 0;
+    border-top: 1px solid var(--line);
+    border-left: 0;
+  }
+}

@@ -87,10 +87,6 @@ const login = async (req, res) => {
       return res.status(403).json({ message: 'This account is not currently active.' })
     }
 
-    if (user.role === 'worker' && user.accountStatus !== 'approved') {
-      return res.status(403).json({ message: 'This worker account is awaiting approval.' })
-    }
-
     return res.json({
       message: 'Login successful.',
       token: createToken(user),

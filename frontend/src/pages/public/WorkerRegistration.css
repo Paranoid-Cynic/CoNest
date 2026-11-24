@@ -1,0 +1,130 @@
+.auth-card--wide {
+  width: min(100%, 820px);
+}
+
+.worker-registration-intro {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  margin: 0 0 24px;
+  padding: 16px;
+  border: 1px solid #e8e6f4;
+  border-radius: 16px;
+  background: #f8f7ff;
+}
+
+.worker-registration-icon {
+  display: grid;
+  width: 42px;
+  height: 42px;
+  flex: 0 0 auto;
+  place-items: center;
+  border-radius: 13px;
+  background: var(--lavender);
+  color: var(--violet);
+}
+
+.worker-registration-intro strong {
+  display: block;
+  margin: 1px 0 4px;
+  font-size: 0.9rem;
+}
+
+.worker-registration-intro p,
+.worker-section-caption {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.82rem;
+  line-height: 1.55;
+}
+
+.worker-registration-form {
+  gap: 23px;
+}
+
+.worker-form-section {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.worker-form-section legend {
+  width: 100%;
+  margin-bottom: 14px;
+  padding-bottom: 9px;
+  border-bottom: 1px solid var(--line);
+  font-size: 0.98rem;
+  font-weight: 800;
+}
+
+.worker-section-caption {
+  margin: -6px 0 14px;
+}
+
+.worker-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.worker-form-grid__full {
+  grid-column: 1 / -1;
+}
+
+.worker-registration-form .auth-input {
+  padding-right: 14px;
+}
+
+.worker-registration-form .auth-input[aria-invalid="true"] {
+  border-color: #c97865;
+}
+
+.worker-textarea {
+  min-height: 110px;
+  resize: vertical;
+}
+
+.worker-select {
+  appearance: auto;
+}
+
+.worker-field-hint {
+  color: var(--muted);
+  font-size: 0.74rem;
+  line-height: 1.4;
+}
+
+.worker-submit {
+  margin-top: 1px;
+}
+
+.worker-registration-login {
+  margin-top: 19px;
+}
+
+.worker-application-note {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 7px;
+  margin: 14px 0 0;
+  color: var(--muted);
+  font-size: 0.74rem;
+  text-align: center;
+}
+
+.worker-application-note svg {
+  flex: 0 0 auto;
+  color: #43856a;
+}
+
+@media (max-width: 600px) {
+  .worker-form-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .worker-registration-intro {
+    padding: 13px;
+  }
+}

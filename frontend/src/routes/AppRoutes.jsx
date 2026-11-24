@@ -12,6 +12,8 @@ import NotFound from '../pages/public/NotFound.jsx'
 import Register from '../pages/public/Register.jsx'
 import WorkerRegistration from '../pages/public/WorkerRegistration.jsx'
 import WorkerDashboard from '../pages/worker/WorkerDashboard.jsx'
+import WorkerProfile from '../pages/worker/WorkerProfile.jsx'
+import WorkerSettings from '../pages/worker/WorkerSettings.jsx'
 import CustomerHomepage from '../pages/customer/CustomerHomepage.jsx'
 import ProtectedRoute from '../components/auth/ProtectedRoute.jsx'
 
@@ -40,6 +42,8 @@ function AppRoutes() {
           <Route element={<WorkerLayout />} path="worker">
             <Route index element={<Navigate replace to="dashboard" />} />
             <Route element={<WorkerDashboard />} path="dashboard" />
+            <Route element={<WorkerProfile />} path="profile" />
+            <Route element={<WorkerSettings />} path="settings" />
           </Route>
         </Route>
         <Route element={<ProtectedRoute roles={['admin']} />}>

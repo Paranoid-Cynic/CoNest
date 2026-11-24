@@ -1,13 +1,13 @@
 # Cooperative Gig Services Platform
 
-Initial full-stack foundation for a cooperative household and community services platform.
+CoNest is a cooperative household and community services platform with customer authentication and a worker registration and profile portal.
 
 ## Project structure
 
 - `frontend/` — React, Vite, React Router, Axios, Bootstrap and Lucide React
 - `backend/` — Express API, Mongoose models and MongoDB connection
 
-The current pages are placeholders. Authentication, booking and other business workflows are not implemented.
+Workers can sign up and use their portal immediately. Suspended or rejected accounts remain blocked. Job and booking management are not implemented yet.
 
 ## Requirements
 
@@ -41,3 +41,16 @@ npm run dev
 ```
 
 The frontend runs at `http://localhost:5173` and the API runs at `http://localhost:5000` by default. The API health check is available at `/api/health`.
+
+## Worker registration and portal
+
+Select **Become a Worker** in the navigation to create a worker account. Registration creates an active CoNest user with the worker role, hashes the password, and saves the service profile in MongoDB. Workers can sign in on the existing login page and are sent to `/worker/dashboard`.
+
+Worker profile and password endpoints require a bearer token for a worker account:
+
+- `POST /api/workers/register` — create a worker account and profile
+- `GET /api/workers/me` — load the signed-in worker profile
+- `PATCH /api/workers/me` — update profile details and availability
+- `PATCH /api/workers/me/password` — change the account password
+
+The worker portal includes dashboard, profile editing, account settings, and logout. It does not show job, booking, earnings, or rating data because those features are not supported by the backend yet.
