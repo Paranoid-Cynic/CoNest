@@ -144,7 +144,7 @@ function WorkerProfile() {
         </fieldset>
 
         <div className="worker-profile-actions">
-          <span>Account status: <strong>{form.accountStatus === 'pending' ? 'Under review' : form.accountStatus}</strong></span>
+          <span>Account status: <strong>{['active', 'approved', 'pending'].includes(form.accountStatus) ? 'Active' : form.accountStatus}</strong></span>
           <button className="worker-save-button" type="submit" disabled={saving}>
             <Save size={17} aria-hidden="true" />
             {saving ? 'Saving...' : 'Save changes'}

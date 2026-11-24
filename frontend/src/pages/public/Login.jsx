@@ -4,6 +4,7 @@ import { useAuth } from '../../context/AuthContext.jsx'
 import AuthLayout from '../../components/auth/AuthLayout.jsx'
 import PasswordField from '../../components/auth/PasswordField.jsx'
 import api from '../../services/api.js'
+import './Login.css'
 
 function Login() {
   const navigate = useNavigate()
@@ -85,7 +86,7 @@ function Login() {
           {loading ? 'Signing in...' : 'Login'}
         </button>
       </form>
-      <p className="auth-link">
+      <p className="auth-link login-signup-link">
         Don&apos;t have an account? <Link to="/register">Create an account</Link>
       </p>
     </AuthLayout>

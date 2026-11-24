@@ -7,6 +7,7 @@ import AdminDashboard from '../pages/admin/AdminDashboard.jsx'
 import CustomerDashboard from '../pages/customer/CustomerDashboard.jsx'
 import About from '../pages/public/About.jsx'
 import Home from '../pages/public/Home.jsx'
+import AdminLogin from '../pages/public/AdminLogin.jsx'
 import Login from '../pages/public/Login.jsx'
 import NotFound from '../pages/public/NotFound.jsx'
 import Register from '../pages/public/Register.jsx'
@@ -21,6 +22,7 @@ function AppRoutes() {
   return (
     <BrowserRouter>
       <Routes>
+        <Route path="AdminLogin" element={<AdminLogin />} />
         <Route element={<PublicLayout />}>
           <Route index element={<Home />} />
           <Route path="about" element={<About />} />

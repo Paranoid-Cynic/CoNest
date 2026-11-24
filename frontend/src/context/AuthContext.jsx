@@ -15,6 +15,8 @@ const readStoredAuth = () => {
 
 export function AuthProvider({ children }) {
   const [auth, setAuth] = useState(readStoredAuth)
+  const [verifiedToken, setVerifiedToken] = useState(null)
+  const [sessionVersion, setSessionVersion] = useState(0)
 
   useEffect(() => {
     if (!auth?.token) {
@@ -22,17 +24,37 @@ export function AuthProvider({ children }) {
       return
     }
 
+    let active = true
     api.defaults.headers.common.Authorization = `Bearer ${auth.token}`
-    api.get('/auth/me').catch((error) => {
-      if (error.response?.status === 401) {
+    api.get('/auth/me')
+      .then(({ data }) => {
+        if (!active) return
+        setAuth((current) => {
+          if (current?.token !== auth.token) return current
+          const session = { ...current, user: data.user }
+          localStorage.setItem('conest_auth', JSON.stringify(session))
+          return session
+        })
+        setVerifiedToken(auth.token)
+      })
+      .catch((error) => {
+        if (!active) return
         setAuth(null)
+        setVerifiedToken(null)
         localStorage.removeItem('conest_auth')
-      }
-    })
-  }, [auth?.token])
+        delete api.defaults.headers.common.Authorization
+        if (![401, 403].includes(error.response?.status)) {
+          console.error('Unable to verify the CoNest authentication session:', error)
+        }
+      })
+
+    return () => { active = false }
+  }, [auth?.token, sessionVersion])
 
   const setSession = (session) => {
     setAuth(session)
+    setVerifiedToken(null)
+    setSessionVersion((version) => version + 1)
     localStorage.setItem('conest_auth', JSON.stringify(session))
   }
 
@@ -45,17 +67,20 @@ export function AuthProvider({ children }) {
 
   const logout = () => {
     setAuth(null)
+    setVerifiedToken(null)
     localStorage.removeItem('conest_auth')
   }
 
+  const isAuthReady = !auth?.token || verifiedToken === auth.token
   const value = useMemo(() => ({
     user: auth?.user || null,
     token: auth?.token || null,
-    isAuthenticated: Boolean(auth?.token),
+    isAuthenticated: Boolean(auth?.token && isAuthReady),
+    isAuthReady,
     setSession,
     updateUser,
     logout,
-  }), [auth, updateUser])
+  }), [auth, isAuthReady, updateUser])
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>
 }

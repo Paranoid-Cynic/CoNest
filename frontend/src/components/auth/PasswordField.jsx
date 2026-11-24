@@ -1,7 +1,7 @@
 import { Eye, EyeOff } from 'lucide-react'
 import { useState } from 'react'
 
-function PasswordField({ id, label, value, onChange, error, placeholder }) {
+function PasswordField({ id, label, value, onChange, error, placeholder, autoComplete }) {
   const [visible, setVisible] = useState(false)
   return (
     <div className="auth-field">
@@ -14,7 +14,7 @@ function PasswordField({ id, label, value, onChange, error, placeholder }) {
           value={value}
           onChange={onChange}
           placeholder={placeholder}
-          autoComplete={id === 'password' ? 'current-password' : 'new-password'}
+          autoComplete={autoComplete || (id === 'password' ? 'current-password' : 'new-password')}
         />
         <button
           className="password-toggle"

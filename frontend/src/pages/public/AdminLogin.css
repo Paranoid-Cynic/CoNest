@@ -1,0 +1,3 @@
+.admin-login-form .auth-input[aria-invalid="true"] {
+  border-color: #c97865;
+}

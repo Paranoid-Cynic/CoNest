@@ -54,3 +54,7 @@ Worker profile and password endpoints require a bearer token for a worker accoun
 - `PATCH /api/workers/me/password` — change the account password
 
 The worker portal includes dashboard, profile editing, account settings, and logout. It does not show job, booking, earnings, or rating data because those features are not supported by the backend yet.
+
+## Administrator access
+
+Administrators sign in at `/AdminLogin`. The backend accepts only the configured authorized admin email when its stored account has the `admin` role and a valid password. That account must be provisioned with the `admin` role in MongoDB; entering the email alone never grants admin privileges. Admin-role API routes must use the shared authentication and authorization middleware.

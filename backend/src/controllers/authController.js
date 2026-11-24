@@ -1,6 +1,7 @@
 const bcrypt = require('bcryptjs')
 const jwt = require('jsonwebtoken')
 const User = require('../models/User')
+const { ADMIN_EMAIL } = require('../constants/auth')
 
 const publicUser = (user) => ({
   id: user._id,
@@ -87,6 +88,10 @@ const login = async (req, res) => {
       return res.status(403).json({ message: 'This account is not currently active.' })
     }
 
+    if (user.role === 'admin') {
+      return res.status(403).json({ message: 'Please use the administrator sign-in page.' })
+    }
+
     return res.json({
       message: 'Login successful.',
       token: createToken(user),
@@ -97,8 +102,45 @@ const login = async (req, res) => {
   }
 }
 
+const adminLogin = async (req, res) => {
+  try {
+    const email = typeof req.body?.email === 'string' ? req.body.email.trim().toLowerCase() : ''
+    const { password } = req.body || {}
+    if (!email || typeof password !== 'string' || !password) {
+      return res.status(400).json({ message: 'Email and password are required.' })
+    }
+
+    if (email !== ADMIN_EMAIL) {
+      return res.status(401).json({ message: 'Invalid administrator email or password.' })
+    }
+
+    const user = await User.findOne({ email }).select('+password')
+    if (!user || user.role !== 'admin') {
+      return res.status(401).json({ message: 'Invalid administrator email or password.' })
+    }
+
+    const passwordMatches = await bcrypt.compare(password, user.password)
+    if (!passwordMatches) {
+      return res.status(401).json({ message: 'Invalid administrator email or password.' })
+    }
+
+    if (['suspended', 'rejected'].includes(user.accountStatus)) {
+      return res.status(403).json({ message: 'This account is not currently active.' })
+    }
+
+    return res.json({
+      message: 'Administrator login successful.',
+      token: createToken(user),
+      user: publicUser(user),
+    })
+  } catch (error) {
+    console.error('Administrator login failed:', error)
+    return res.status(500).json({ message: 'Unable to sign in right now.' })
+  }
+}
+
 const me = async (req, res) => {
   return res.json({ user: publicUser(req.user) })
 }
 
-module.exports = { register, login, me }
+module.exports = { register, login, adminLogin, me }
