@@ -1,0 +1,238 @@
+.admin-portal-shell {
+  min-height: 100vh;
+  background: var(--ivory);
+}
+
+.admin-portal-header {
+  position: relative;
+  z-index: 3;
+  border-bottom: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.96);
+}
+
+.admin-portal-header-inner,
+.admin-portal-brand-group,
+.admin-portal-account {
+  display: flex;
+  align-items: center;
+}
+
+.admin-portal-header-inner {
+  min-height: 76px;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.admin-portal-brand-group {
+  gap: 14px;
+}
+
+.admin-donut-toggle,
+.admin-navigation-close {
+  display: inline-grid;
+  width: 42px;
+  height: 42px;
+  flex: 0 0 auto;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: #fff;
+  color: var(--violet);
+  cursor: pointer;
+  transition: background-color 180ms ease, border-color 180ms ease, transform 180ms ease;
+}
+
+.admin-donut-toggle:hover,
+.admin-navigation-close:hover {
+  transform: translateY(-1px);
+  border-color: #d7d2f3;
+  background: #f7f6ff;
+}
+
+.admin-donut-toggle:active,
+.admin-navigation-close:active {
+  transform: scale(0.96);
+}
+
+.admin-donut-toggle svg {
+  width: 23px;
+  height: 23px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.65;
+  transition: transform 220ms ease;
+}
+
+.admin-donut-toggle:hover svg {
+  transform: rotate(20deg);
+}
+
+.admin-donut-toggle .admin-donut-hole {
+  fill: currentColor;
+  stroke: none;
+}
+
+.admin-portal-account {
+  gap: 16px;
+  padding-left: 18px;
+  border-left: 1px solid var(--line);
+}
+
+.admin-navigation-overlay {
+  position: fixed;
+  z-index: 10;
+  inset: 0;
+  border: 0;
+  background: rgba(28, 27, 40, 0.32);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 240ms ease, visibility 240ms ease;
+  visibility: hidden;
+}
+
+.admin-navigation-overlay.is-visible {
+  opacity: 1;
+  pointer-events: auto;
+  visibility: visible;
+}
+
+.admin-navigation-panel {
+  position: fixed;
+  z-index: 11;
+  inset: 0 auto 0 0;
+  width: min(328px, calc(100vw - 28px));
+  padding: 26px 20px;
+  overflow-y: auto;
+  border-right: 1px solid rgba(32, 32, 42, 0.06);
+  border-radius: 0 20px 20px 0;
+  background: #fff;
+  box-shadow: 16px 0 48px rgba(32, 32, 42, 0.12);
+  transform: translateX(-105%);
+  transition: transform 280ms cubic-bezier(0.2, 0.75, 0.25, 1), visibility 280ms ease;
+  visibility: hidden;
+}
+
+.admin-navigation-panel.is-open {
+  transform: translateX(0);
+  visibility: visible;
+}
+
+.admin-navigation-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 2px 2px 22px;
+  border-bottom: 1px solid var(--line);
+}
+
+.admin-navigation-eyebrow {
+  color: var(--violet);
+  font-size: 0.7rem;
+  font-weight: 750;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.admin-navigation-heading h2 {
+  margin: 4px 0 0;
+  color: var(--ink);
+  font-size: 1.12rem;
+  font-weight: 750;
+}
+
+.admin-navigation-close {
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  color: var(--muted);
+}
+
+.admin-navigation-links {
+  display: grid;
+  gap: 5px;
+  padding-top: 20px;
+}
+
+.admin-navigation-link {
+  display: flex;
+  min-height: 46px;
+  align-items: center;
+  gap: 13px;
+  padding: 0 12px;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  color: var(--muted);
+  font-size: 0.9rem;
+  font-weight: 600;
+  transition: color 160ms ease, background-color 160ms ease, border-color 160ms ease;
+}
+
+.admin-navigation-link:hover {
+  background: #f7f6ff;
+  color: var(--violet);
+}
+
+.admin-navigation-link.is-active {
+  border-color: #e6e3fa;
+  background: var(--lavender);
+  color: var(--violet-dark);
+  font-weight: 700;
+}
+
+.admin-donut-toggle:focus-visible,
+.admin-navigation-close:focus-visible,
+.admin-navigation-link:focus-visible,
+.admin-portal-account .portal-logout:focus-visible {
+  outline: 3px solid rgba(87, 80, 168, 0.35);
+  outline-offset: 3px;
+}
+
+.admin-portal-main {
+  min-height: calc(100vh - 77px);
+}
+
+@media (max-width: 600px) {
+  .admin-portal-header-inner {
+    min-height: 68px;
+    gap: 12px;
+  }
+
+  .admin-portal-brand-group {
+    gap: 10px;
+  }
+
+  .admin-portal-brand-group .portal-brand {
+    gap: 8px;
+    font-size: 0.94rem;
+  }
+
+  .admin-portal-brand-group .portal-brand-mark {
+    width: 33px;
+    height: 33px;
+  }
+
+  .admin-portal-account {
+    padding-left: 10px;
+    gap: 10px;
+  }
+
+  .admin-portal-account .portal-account-name {
+    display: none;
+  }
+
+  .admin-portal-account .portal-logout span {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .admin-donut-toggle,
+  .admin-donut-toggle svg,
+  .admin-navigation-close,
+  .admin-navigation-overlay,
+  .admin-navigation-panel,
+  .admin-navigation-link {
+    transition-duration: 0.01ms;
+  }
+}
