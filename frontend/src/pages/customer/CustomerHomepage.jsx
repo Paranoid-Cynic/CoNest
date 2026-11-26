@@ -1,41 +1,54 @@
-import { House, LogOut, Settings, Wrench, Sparkles, CarFront } from 'lucide-react'
-import { useNavigate } from 'react-router-dom'
+import { useEffect, useRef, useState } from 'react'
+import { CarFront, House, Sparkles, Wrench } from 'lucide-react'
 import { useAuth } from '../../context/AuthContext.jsx'
+import CustomerPortalNav from '../../components/customer/CustomerPortalNav.jsx'
+import CustomerServiceCard from '../../components/customer/CustomerServiceCard.jsx'
+import { getCustomerServices } from '../../services/customerApi.js'
+import { serviceCategories } from '../../data/services.js'
 import './CustomerHomepage.css'
 
-const categories = [
-  { title: 'Household Support', description: 'Care, cleaning and everyday home help.', image: '/images/services/maid.jpg', icon: House },
-  { title: 'Home Maintenance', description: 'Trusted help for repairs and improvements.', image: '/images/services/plumbing.jpg', icon: Wrench },
-  { title: 'Personal Care', description: 'Beauty, wellness and grooming services.', image: '/images/services/womens-salon.jpg', icon: Sparkles },
-  { title: 'Transportation', description: 'Reliable local driver support.', image: '/images/services/driver.jpg', icon: CarFront },
-]
+const categoryIcons = {
+  lavender: House,
+  peach: Wrench,
+  rose: Sparkles,
+  sage: CarFront,
+}
 
 function CustomerHomepage() {
-  const navigate = useNavigate()
-  const { user, logout } = useAuth()
+  const { user } = useAuth()
+  const requestId = useRef(0)
+  const [selectedCategory, setSelectedCategory] = useState('')
+  const [services, setServices] = useState([])
+  const [loadingServices, setLoadingServices] = useState(false)
+  const [serviceError, setServiceError] = useState('')
 
-  const handleLogout = () => {
-    logout()
-    navigate('/', { replace: true })
+  useEffect(() => () => {
+    requestId.current += 1
+  }, [])
+
+  const handleCategorySelect = async (category) => {
+    const currentRequestId = requestId.current + 1
+    requestId.current = currentRequestId
+    setSelectedCategory(category.title)
+    setServices([])
+    setLoadingServices(true)
+    setServiceError('')
+
+    try {
+      const results = await getCustomerServices(category.title)
+      if (requestId.current === currentRequestId) setServices(results)
+    } catch (error) {
+      if (requestId.current === currentRequestId) {
+        setServiceError(error.response?.data?.message || 'Unable to load services for this category.')
+      }
+    } finally {
+      if (requestId.current === currentRequestId) setLoadingServices(false)
+    }
   }
 
   return (
     <main className="customer-home">
-      <nav className="customer-nav">
-        <button className="customer-brand" type="button" onClick={() => navigate('/')} aria-label="CoNest home">
-          <span className="brand-mark"><House aria-hidden="true" size={19} /></span>
-          <span>CoNest</span>
-        </button>
-        <div className="customer-nav-actions">
-          <button type="button" className="customer-profile" onClick={() => navigate('/homepage')}>
-            <Settings aria-hidden="true" size={17} />
-            <span>{user?.fullName || 'My Account'}</span>
-          </button>
-          <button type="button" className="customer-logout" onClick={handleLogout}>
-            <LogOut aria-hidden="true" size={17} /> Logout
-          </button>
-        </div>
-      </nav>
+      <CustomerPortalNav />
 
       <section className="customer-welcome">
         <div>
@@ -54,19 +67,60 @@ function CustomerHomepage() {
           <p>Explore Services</p>
           <h2>What do you need today?</h2>
         </header>
-        <div className="customer-category-grid">
-          {categories.map(({ title, description, image, icon: Icon }) => (
-            <article className="customer-category-card" key={title}>
-              <div className="customer-category-image">
-                <img src={image} alt="" loading="lazy" onError={(event) => { event.currentTarget.hidden = true }} />
-              </div>
-              <div className="customer-category-copy">
-                <span><Icon aria-hidden="true" size={19} /></span>
-                <div><h3>{title}</h3><p>{description}</p></div>
-              </div>
-            </article>
-          ))}
+        <div className="customer-category-picker" role="group" aria-label="Choose a service category">
+          {serviceCategories.map((category) => {
+            const Icon = categoryIcons[category.accent]
+            const selected = selectedCategory === category.title
+            return (
+              <button
+                type="button"
+                className={`customer-category-option${selected ? ' is-selected' : ''}`}
+                key={category.title}
+                aria-pressed={selected}
+                onClick={() => handleCategorySelect(category)}
+              >
+                <span><Icon size={20} aria-hidden="true" /></span>
+                <strong>{category.title}</strong>
+                <small>{selected ? 'Selected category' : 'Browse local services'}</small>
+              </button>
+            )
+          })}
         </div>
+
+        <section className="customer-worker-services" aria-live="polite" aria-busy={loadingServices}>
+          {!selectedCategory && (
+            <div className="customer-worker-services-empty">
+              <span><House size={23} aria-hidden="true" /></span>
+              <h3>Choose a category to get started</h3>
+              <p>Browse services offered by CoNest workers in the category you need.</p>
+            </div>
+          )}
+          {selectedCategory && loadingServices && (
+            <p className="customer-services-status" role="status">Finding services in {selectedCategory}…</p>
+          )}
+          {selectedCategory && serviceError && <p className="customer-services-error" role="alert">{serviceError}</p>}
+          {selectedCategory && !loadingServices && !serviceError && services.length === 0 && (
+            <div className="customer-worker-services-empty">
+              <span><Wrench size={23} aria-hidden="true" /></span>
+              <h3>No services in this category yet</h3>
+              <p>There aren't any worker services listed under {selectedCategory} yet. Check another category or come back soon.</p>
+            </div>
+          )}
+          {selectedCategory && !loadingServices && !serviceError && services.length > 0 && (
+            <>
+              <div className="customer-worker-services-heading">
+                <div>
+                  <p>{selectedCategory}</p>
+                  <h3>Available local services</h3>
+                </div>
+                <span>{services.length} {services.length === 1 ? 'service' : 'services'}</span>
+              </div>
+              <div className="customer-worker-service-grid">
+                {services.map((service) => <CustomerServiceCard service={service} key={service.id} />)}
+              </div>
+            </>
+          )}
+        </section>
       </section>
     </main>
   )

@@ -5,6 +5,7 @@ const express = require('express')
 const mongoose = require('mongoose')
 const connectDB = require('./config/db')
 const authRoutes = require('./routes/authRoutes')
+const customerRoutes = require('./routes/customerRoutes')
 const workerRoutes = require('./routes/workerRoutes')
 
 dotenv.config({ path: path.resolve(__dirname, '../.env') })
@@ -28,7 +29,9 @@ app.use(cors({
   },
 }))
 app.use(express.json())
+app.use('/uploads', express.static(path.resolve(__dirname, '../uploads')))
 app.use('/api/auth', authRoutes)
+app.use('/api/customers', customerRoutes)
 app.use('/api/workers', workerRoutes)
 
 app.get('/api/health', (req, res) => {

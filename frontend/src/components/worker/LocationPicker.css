@@ -1,0 +1,225 @@
+.worker-location-picker {
+  display: grid;
+  justify-items: start;
+  gap: 10px;
+}
+
+.worker-location-hint {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.78rem;
+  line-height: 1.5;
+}
+
+.worker-selected-location {
+  display: flex;
+  width: 100%;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px;
+  border: 1px solid #dfe9e2;
+  border-radius: 12px;
+  background: #f7fbf8;
+}
+
+.worker-location-marker {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  flex: 0 0 auto;
+  place-items: center;
+  border-radius: 10px;
+  background: #e8f3eb;
+  color: #43856a;
+}
+
+.worker-selected-location strong {
+  display: block;
+  margin: 1px 0 4px;
+  font-size: 0.77rem;
+}
+
+.worker-selected-location p {
+  margin: 0;
+  color: #4f4e59;
+  font-size: 0.77rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.worker-selected-location small {
+  display: block;
+  margin-top: 5px;
+  color: var(--muted);
+  font-size: 0.68rem;
+}
+
+.worker-location-open {
+  min-height: 40px;
+  cursor: pointer;
+}
+
+.worker-location-backdrop {
+  position: fixed;
+  z-index: 40;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  overflow-y: auto;
+  padding: 20px;
+  background: rgba(32, 32, 42, 0.44);
+  backdrop-filter: blur(3px);
+}
+
+.worker-location-dialog {
+  width: min(100%, 620px);
+  max-height: min(780px, calc(100vh - 40px));
+  overflow-y: auto;
+  padding: 24px;
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  border-radius: 20px;
+  background: #fff;
+  box-shadow: 0 24px 70px rgba(24, 23, 45, 0.2);
+}
+
+.worker-location-dialog > header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.worker-location-dialog .worker-eyebrow {
+  margin-bottom: 6px;
+}
+
+.worker-location-dialog h2 {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 850;
+  letter-spacing: -0.03em;
+}
+
+.worker-location-close {
+  display: grid;
+  width: 36px;
+  height: 36px;
+  flex: 0 0 auto;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #fff;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.worker-location-search {
+  margin-bottom: 16px;
+}
+
+.worker-location-search-input {
+  display: flex;
+  gap: 8px;
+}
+
+.worker-location-search-input input {
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.worker-location-search-input button {
+  display: inline-flex;
+  min-height: 47px;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 0 13px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--violet);
+  color: #fff;
+  font: inherit;
+  font-size: 0.78rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.worker-location-search-input button:disabled {
+  cursor: wait;
+  opacity: 0.7;
+}
+
+.worker-location-results {
+  display: grid;
+  max-height: 330px;
+  gap: 7px;
+  overflow-y: auto;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.worker-location-results button {
+  display: flex;
+  width: 100%;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 11px 12px;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  background: #fff;
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.77rem;
+  line-height: 1.5;
+  text-align: left;
+  cursor: pointer;
+}
+
+.worker-location-results button svg {
+  flex: 0 0 auto;
+  margin-top: 1px;
+  color: var(--violet);
+}
+
+.worker-location-results button:hover {
+  border-color: #c9c4e7;
+  background: #faf9ff;
+}
+
+.worker-location-attribution {
+  margin: 15px 0 0;
+  color: var(--muted);
+  font-size: 0.68rem;
+}
+
+.worker-location-attribution a {
+  color: var(--violet);
+  text-decoration: underline;
+}
+
+.worker-location-close:focus-visible,
+.worker-location-search-input button:focus-visible,
+.worker-location-results button:focus-visible {
+  outline: 3px solid rgba(87, 80, 168, 0.35);
+  outline-offset: 2px;
+}
+
+@media (max-width: 560px) {
+  .worker-location-backdrop {
+    place-items: end center;
+    padding: 0;
+  }
+
+  .worker-location-dialog {
+    max-height: 88vh;
+    padding: 20px 16px;
+    border-radius: 20px 20px 0 0;
+  }
+
+  .worker-location-search-input {
+    flex-direction: column;
+  }
+}

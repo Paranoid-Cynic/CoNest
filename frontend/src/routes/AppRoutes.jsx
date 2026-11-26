@@ -14,10 +14,13 @@ import NotFound from '../pages/public/NotFound.jsx'
 import Register from '../pages/public/Register.jsx'
 import WorkerRegistration from '../pages/public/WorkerRegistration.jsx'
 import WorkerDashboard from '../pages/worker/WorkerDashboard.jsx'
+import AddService from '../pages/worker/AddService.jsx'
 import WorkerProfile from '../pages/worker/WorkerProfile.jsx'
+import WorkerReviews from '../pages/worker/WorkerReviews.jsx'
 import WorkerSectionPage from '../pages/worker/WorkerSectionPage.jsx'
 import WorkerSettings from '../pages/worker/WorkerSettings.jsx'
 import CustomerHomepage from '../pages/customer/CustomerHomepage.jsx'
+import ServiceDetails from '../pages/customer/ServiceDetails.jsx'
 import ProtectedRoute from '../components/auth/ProtectedRoute.jsx'
 
 const adminSections = ['users', 'workers', 'bookings', 'reviews', 'complaints', 'notifications', 'settings']
@@ -37,6 +40,7 @@ function AppRoutes() {
         </Route>
         <Route element={<ProtectedRoute roles={['customer']} />}>
           <Route path="homepage" element={<CustomerHomepage />} />
+          <Route path="service/:serviceId" element={<ServiceDetails />} />
         </Route>
         <Route element={<ProtectedRoute roles={['customer']} />}>
           <Route element={<CustomerLayout />} path="customer">
@@ -48,11 +52,13 @@ function AppRoutes() {
           <Route element={<WorkerLayout />} path="worker">
             <Route index element={<Navigate replace to="dashboard" />} />
             <Route element={<WorkerDashboard />} path="dashboard" />
+            <Route element={<AddService />} path="add-service" />
+            <Route element={<AddService />} path="add-service/:serviceId" />
             <Route element={<WorkerProfile />} path="profile" />
             <Route element={<WorkerSectionPage section="requests" />} path="requests" />
             <Route element={<WorkerSectionPage section="bookings" />} path="bookings" />
             <Route element={<WorkerSectionPage section="calendar" />} path="calendar" />
-            <Route element={<WorkerSectionPage section="reviews" />} path="reviews" />
+            <Route element={<WorkerReviews />} path="reviews" />
             <Route element={<WorkerSectionPage section="notifications" />} path="notifications" />
             <Route element={<WorkerSettings />} path="settings" />
           </Route>
