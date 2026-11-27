@@ -1,8 +1,9 @@
 import './ServicesSection.css'
+import { Link } from 'react-router-dom'
 
-function ServiceCard({ service }) {
-  return (
-    <article className="service-card" id={service.slug}>
+function ServiceCard({ service, to }) {
+  const content = (
+    <>
       <div className="service-card__image-wrap">
         <img
           className="service-card__image"
@@ -16,8 +17,22 @@ function ServiceCard({ service }) {
       </div>
       <h3>{service.name}</h3>
       <p>{service.description}</p>
-    </article>
+    </>
   )
+
+  if (to) {
+    return (
+      <Link
+        className="service-card service-card--link"
+        to={to}
+        aria-label={`Find available ${service.name} providers`}
+      >
+        {content}
+      </Link>
+    )
+  }
+
+  return <article className="service-card" id={service.slug}>{content}</article>
 }
 
 export default ServiceCard

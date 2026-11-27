@@ -43,7 +43,6 @@ function WorkerLayout() {
           </div>
           {user && (
             <div className="worker-layout-account">
-              <span className="portal-account-name">{user.fullName}</span>
               <button className="portal-logout" type="button" onClick={handleLogout}>
                 <LogOut size={16} aria-hidden="true" />
                 <span>Log out</span>

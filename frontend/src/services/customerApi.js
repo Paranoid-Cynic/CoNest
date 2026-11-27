@@ -5,6 +5,11 @@ export async function getCustomerServices(category) {
   return data.services
 }
 
+export async function getCustomerServicesByName(name) {
+  const { data } = await api.get('/customers/services', { params: { name } })
+  return data.services
+}
+
 export async function getCustomerService(serviceId) {
   const { data } = await api.get(`/customers/services/${serviceId}`)
   return data.service

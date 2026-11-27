@@ -1,10 +1,17 @@
+const { randomUUID } = require('node:crypto')
 const mongoose = require('mongoose')
 const Booking = require('../models/Booking')
 const Review = require('../models/Review')
 const Service = require('../models/Service')
-const { SERVICE_CATEGORIES } = require('../constants/services')
+const {
+  SERVICE_CATEGORIES,
+  SERVICE_CATEGORY_BY_NAME,
+  canonicalServiceName,
+  serviceNamePattern,
+} = require('../constants/services')
 
 const activeBookingStatuses = ['accepted', 'confirmed', 'in_progress']
+const listableWorkerStatuses = ['active', 'approved', 'pending']
 const datePattern = /^\d{4}-\d{2}-\d{2}$/
 const timePattern = /^([01]\d|2[0-3]):[0-5]\d$/
 const weekdayNames = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday']
@@ -18,12 +25,12 @@ const servicePopulation = {
 }
 
 const isAvailableWorker = (worker) => Boolean(
-  worker?.user && !['suspended', 'rejected'].includes(worker.user.accountStatus),
+  worker?.user && listableWorkerStatuses.includes(worker.user.accountStatus),
 )
 
 const isBookableService = (service) => Boolean(
   service
-  && SERVICE_CATEGORIES.includes(service.category)
+  && canonicalServiceName(service.name)
   && isAvailableWorker(service.worker)
   && service.workingHours?.start
   && service.workingHours?.end
@@ -33,11 +40,39 @@ const isBookableService = (service) => Boolean(
 )
 
 const serializeReview = (review) => ({
-  id: review._id,
   customerName: review.customer?.fullName || 'CoNest customer',
   rating: review.rating,
   description: review.comment,
   date: review.createdAt,
+})
+
+const ensurePublicServiceId = async (service) => {
+  if (service.publicId) return service.publicId
+
+  const publicId = randomUUID()
+  const result = await service.collection.updateOne(
+    { _id: service._id, publicId: { $in: [null] } },
+    { $set: { publicId } },
+  )
+  if (result.matchedCount) {
+    service.publicId = publicId
+    return publicId
+  }
+
+  const storedService = await service.collection.findOne(
+    { _id: service._id },
+    { projection: { publicId: 1 } },
+  )
+  if (!storedService?.publicId) throw new Error('Unable to assign a public service reference.')
+  service.publicId = storedService.publicId
+  return service.publicId
+}
+
+const serviceReferenceFilter = (reference) => ({
+  $or: [
+    { publicId: reference },
+    ...(mongoose.isValidObjectId(reference) ? [{ _id: reference }] : []),
+  ],
 })
 
 const ratingSummaries = async (workerIds) => {
@@ -58,43 +93,57 @@ const ratingSummaries = async (workerIds) => {
   ]))
 }
 
-const serializeService = (service, rating = { average: null, count: 0 }) => ({
-  id: String(service._id),
-  name: service.name,
-  description: service.description || '',
-  category: service.category,
-  businessName: service.businessName || '',
-  experienceYears: service.experienceYears,
-  hourlyRate: service.hourlyRate,
-  dailyRate: service.dailyRate,
-  location: service.location,
-  radiusKm: service.radiusKm,
-  workingHours: service.workingHours,
-  timeZone: service.timeZone || 'UTC',
-  availableDays: service.availableDays,
-  images: service.images,
-  worker: {
-    id: String(service.worker._id),
-    name: service.worker.user.fullName,
-    profileImage: service.worker.profileImage || null,
-    rating: rating.average,
-    reviewCount: rating.count,
-  },
-  createdAt: service.createdAt,
-})
+const serializeService = (service, rating = { average: null, count: 0 }) => {
+  const name = canonicalServiceName(service.name)
+  return {
+    publicId: service.publicId,
+    name,
+    description: service.description || '',
+    category: SERVICE_CATEGORY_BY_NAME[name],
+    businessName: service.businessName || '',
+    experienceYears: service.experienceYears,
+    hourlyRate: service.hourlyRate,
+    dailyRate: service.dailyRate,
+    location: service.location,
+    radiusKm: service.radiusKm,
+    workingHours: service.workingHours,
+    timeZone: service.timeZone || 'UTC',
+    availableDays: service.availableDays,
+    images: service.images,
+    worker: {
+      name: service.worker.user.fullName,
+      profileImage: service.worker.profileImage || null,
+      rating: rating.average,
+      reviewCount: rating.count,
+    },
+    createdAt: service.createdAt,
+  }
+}
 
 const getAvailableServices = async (req, res) => {
+  let filter
+  let selectedService
   const category = req.query.category
-  if (!SERVICE_CATEGORIES.includes(category)) {
+  if (req.query.name !== undefined) {
+    selectedService = canonicalServiceName(req.query.name)
+    if (!selectedService) {
+      return res.status(400).json({ message: 'Choose a valid service name.' })
+    }
+    filter = { name: { $regex: serviceNamePattern(selectedService), $options: 'i' } }
+  } else if (SERVICE_CATEGORIES.includes(category)) {
+    filter = { category }
+  } else {
     return res.status(400).json({ message: 'Choose a valid service category.' })
   }
 
   try {
-    const services = await Service.find({ category }).populate(servicePopulation).sort({ createdAt: -1 })
+    const services = await Service.find(filter).populate(servicePopulation).sort({ createdAt: -1 })
     const availableServices = services.filter(isBookableService)
+    await Promise.all(availableServices.map(ensurePublicServiceId))
     const summaries = await ratingSummaries(availableServices.map((service) => service.worker._id))
     return res.json({
-      category,
+      name: selectedService,
+      category: category || undefined,
       services: availableServices.map((service) => serializeService(
         service,
         summaries.get(String(service.worker._id)) || { average: null, count: 0 },
@@ -102,20 +151,17 @@ const getAvailableServices = async (req, res) => {
     })
   } catch (error) {
     console.error('Customer service listing failed:', error)
-    return res.status(500).json({ message: 'Unable to load services for this category right now.' })
+    return res.status(500).json({ message: 'Unable to load providers for this service right now.' })
   }
 }
 
 const getAvailableService = async (req, res) => {
-  if (!mongoose.isValidObjectId(req.params.serviceId)) {
-    return res.status(400).json({ message: 'Service ID is invalid.' })
-  }
-
   try {
-    const service = await Service.findById(req.params.serviceId).populate(servicePopulation)
+    const service = await Service.findOne(serviceReferenceFilter(req.params.serviceId)).populate(servicePopulation)
     if (!isBookableService(service)) {
       return res.status(404).json({ message: 'This service is not available.' })
     }
+    await ensurePublicServiceId(service)
 
     const [summaries, reviews] = await Promise.all([
       ratingSummaries([service.worker._id]),
@@ -193,11 +239,11 @@ const isScheduleAvailable = (date, duration, rateType, availableDays) => {
 }
 
 const createCustomerBooking = async (req, res) => {
-  const { serviceId, workerId, date, time, rateType } = req.body || {}
+  const { serviceId, date, time, rateType } = req.body || {}
   const duration = Number(req.body?.duration)
 
-  if (!mongoose.isValidObjectId(serviceId) || !mongoose.isValidObjectId(workerId)) {
-    return res.status(400).json({ message: 'Choose a valid service and worker.' })
+  if (typeof serviceId !== 'string' || !serviceId.trim() || serviceId.length > 100) {
+    return res.status(400).json({ message: 'Choose a valid service.' })
   }
   if (!['hourly', 'daily'].includes(rateType) || !Number.isInteger(duration)
     || duration < 1 || duration > (rateType === 'hourly' ? 12 : 30)) {
@@ -208,12 +254,9 @@ const createCustomerBooking = async (req, res) => {
   }
 
   try {
-    const service = await Service.findById(serviceId).populate(servicePopulation)
+    const service = await Service.findOne(serviceReferenceFilter(serviceId)).populate(servicePopulation)
     if (!isBookableService(service)) {
       return res.status(404).json({ message: 'This service is no longer available.' })
-    }
-    if (String(service.worker._id) !== String(workerId)) {
-      return res.status(400).json({ message: 'The service and worker do not match.' })
     }
 
     const rate = rateType === 'hourly' ? service.hourlyRate : service.dailyRate
@@ -265,7 +308,7 @@ const createCustomerBooking = async (req, res) => {
     })
     return res.status(201).json({
       message: 'Your booking request has been sent to the worker.',
-      booking: { id: booking._id, serviceId: service._id, workerId: service.worker._id, status: booking.status },
+      booking: { status: booking.status },
     })
   } catch (error) {
     if (error?.name === 'ValidationError') {

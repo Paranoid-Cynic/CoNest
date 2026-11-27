@@ -11,7 +11,7 @@ const supportedFormats = new Map([
   ['.webp', 'image/webp'],
 ])
 
-function ServiceImageUploader({ images, onChange, error, onError }) {
+function ServiceImageUploader({ images, onChange, error, onError, focusRef }) {
   const addInputRef = useRef(null)
   const replaceInputRefs = useRef([])
   const objectUrls = useRef(new Set())
@@ -20,6 +20,23 @@ function ServiceImageUploader({ images, onChange, error, onError }) {
     objectUrls.current.forEach((url) => URL.revokeObjectURL(url))
     objectUrls.current.clear()
   }, [])
+
+  useEffect(() => {
+    let updated = false
+    const imagesWithPreviews = images.map((image) => {
+      if (image.kind === 'new' && image.file && !image.preview) {
+        const preview = URL.createObjectURL(image.file)
+        objectUrls.current.add(preview)
+        updated = true
+        return { ...image, preview }
+      }
+      if (image.kind === 'new' && image.preview?.startsWith('blob:')) {
+        objectUrls.current.add(image.preview)
+      }
+      return image
+    })
+    if (updated) onChange(imagesWithPreviews)
+  }, [images, onChange])
 
   const createEntry = (file) => {
     const preview = URL.createObjectURL(file)
@@ -85,7 +102,13 @@ function ServiceImageUploader({ images, onChange, error, onError }) {
   }
 
   return (
-    <div className="worker-image-uploader">
+    <div
+      ref={focusRef}
+      className="worker-image-uploader"
+      role="group"
+      aria-label="Service images"
+      tabIndex={-1}
+    >
       <div className="worker-image-uploader-heading">
         <div>
           <strong>Service images</strong>
@@ -97,8 +120,11 @@ function ServiceImageUploader({ images, onChange, error, onError }) {
       {images.length > 0 && (
         <div className="worker-image-preview-grid">
           {images.map((image, index) => (
-            <figure className="worker-image-preview" key={image.kind === 'existing' ? image.filename : image.preview}>
-              <img src={image.preview} alt={image.file?.name || `Service image ${index + 1}`} />
+            <figure
+              className="worker-image-preview"
+              key={image.kind === 'existing' ? image.filename : image.preview || `${image.file?.name}-${image.file?.lastModified}-${index}`}
+            >
+              <img src={image.preview || ''} alt={image.file?.name || `Service image ${index + 1}`} />
               <figcaption>
                 <span title={image.file?.name || image.filename}>{image.file?.name || `Image ${index + 1}`}</span>
                 <div>

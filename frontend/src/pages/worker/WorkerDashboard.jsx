@@ -6,6 +6,7 @@ import {
   CalendarDays,
   CheckCircle2,
   Clock3,
+  MapPin,
   Pencil,
   Plus,
   Star,
@@ -141,7 +142,6 @@ function WorkerDashboard() {
                   </div>
                 )}
                 <div className="worker-service-copy">
-                  <span className="worker-service-category">{service.category}</span>
                   <h3>{service.name}</h3>
                   {service.businessName && <p className="worker-service-business">{service.businessName}</p>}
                   <div className="worker-service-pricing">
@@ -154,9 +154,9 @@ function WorkerDashboard() {
                   </div>
                   <p className="worker-service-details">
                     {service.experienceYears} {service.experienceYears === 1 ? 'year' : 'years'} experience
-                    <span aria-hidden="true"> · </span>
-                    {service.radiusKm} km radius
                   </p>
+                  <p className="worker-service-location"><MapPin size={14} aria-hidden="true" />{service.location.address}</p>
+                  <p className="worker-service-availability"><CalendarDays size={14} aria-hidden="true" />{service.availableDays.join(', ')}</p>
                   <div className="worker-service-actions">
                     <button
                       type="button"

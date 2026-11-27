@@ -135,19 +135,8 @@
   padding: 17px 18px 16px;
 }
 
-.worker-service-category {
-  display: inline-flex;
-  max-width: 100%;
-  padding: 5px 9px;
-  border-radius: 999px;
-  background: #f1effb;
-  color: var(--violet-dark);
-  font-size: 0.67rem;
-  font-weight: 800;
-}
-
 .worker-service-copy h3 {
-  margin: 10px 0 4px;
+  margin: 0 0 4px;
   font-size: 1.04rem;
   font-weight: 850;
   line-height: 1.35;
@@ -180,6 +169,24 @@
   color: var(--muted);
   font-size: 0.72rem;
   line-height: 1.5;
+}
+
+.worker-service-location,
+.worker-service-availability {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  margin: 8px 0 0;
+  color: var(--muted);
+  font-size: 0.72rem;
+  line-height: 1.5;
+}
+
+.worker-service-location svg,
+.worker-service-availability svg {
+  flex: 0 0 auto;
+  margin-top: 1px;
+  color: var(--violet);
 }
 
 .worker-service-actions {

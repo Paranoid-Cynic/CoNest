@@ -1,11 +1,17 @@
 const fs = require('node:fs/promises')
 const path = require('node:path')
+const { randomUUID } = require('node:crypto')
 const mongoose = require('mongoose')
 const Booking = require('../models/Booking')
 const Review = require('../models/Review')
 const Service = require('../models/Service')
 const Worker = require('../models/Worker')
-const { AVAILABLE_DAYS, SERVICE_CATEGORIES } = require('../constants/services')
+const {
+  AVAILABLE_DAYS,
+  SERVICE_NAMES,
+  SERVICE_CATEGORY_BY_NAME,
+  canonicalServiceName,
+} = require('../constants/services')
 const { serviceUploadDirectory } = require('../middleware/serviceImageUpload')
 
 const allowedBookingStatuses = ['accepted', 'confirmed', 'in_progress']
@@ -28,12 +34,19 @@ const parseAvailableDays = (value) => {
   }
 }
 
+const normalizeTimeZone = (value) => {
+  const timeZone = typeof value === 'string' ? value.trim() : ''
+  return timeZone.length <= 100 && timeZone && isValidTimeZone(timeZone) ? timeZone : 'UTC'
+}
+
 const normalizeServiceInput = (body) => {
   const days = parseAvailableDays(body.availableDays)
+  const submittedName = typeof body.name === 'string' ? body.name.trim() : ''
+  const name = canonicalServiceName(submittedName) || submittedName
   return {
     businessName: typeof body.businessName === 'string' ? body.businessName.trim() : '',
-    name: typeof body.name === 'string' ? body.name.trim() : '',
-    category: body.category,
+    name,
+    category: SERVICE_CATEGORY_BY_NAME[name],
     experienceYears: toNumber(body.experienceYears),
     hourlyRate: body.hourlyRate === '' || body.hourlyRate === undefined ? undefined : toNumber(body.hourlyRate),
     dailyRate: body.dailyRate === '' || body.dailyRate === undefined ? undefined : toNumber(body.dailyRate),
@@ -45,15 +58,14 @@ const normalizeServiceInput = (body) => {
     radiusKm: toNumber(body.radiusKm),
     workingHours: { start: body.startTime, end: body.endTime },
     availableDays: days,
-    timeZone: typeof body.timeZone === 'string' && body.timeZone.trim() ? body.timeZone.trim() : 'UTC',
+    timeZone: normalizeTimeZone(body.timeZone),
   }
 }
 
 const validateServiceInput = (service) => {
   const errors = {}
-  if (service.businessName.length > 100) errors.businessName = 'Business name must be 100 characters or fewer.'
-  if (service.name.length < 2 || service.name.length > 100) errors.name = 'Enter a service name between 2 and 100 characters.'
-  if (!SERVICE_CATEGORIES.includes(service.category)) errors.category = 'Choose a service category from the list.'
+  if (service.businessName.length > 100) errors.businessName = 'Business/organization name must be 100 characters or fewer.'
+  if (!SERVICE_NAMES.includes(service.name)) errors.name = 'Please select a service name.'
   if (!Number.isInteger(service.experienceYears) || service.experienceYears < 0 || service.experienceYears > 60) {
     errors.experienceYears = 'Experience must be a whole number between 0 and 60.'
   }
@@ -64,10 +76,10 @@ const validateServiceInput = (service) => {
     }
   }
   if (service.hourlyRate === undefined && service.dailyRate === undefined) {
-    errors.pricing = 'Enter a per hour charge, a per day charge, or both.'
+    errors.pricing = 'Please enter an hourly rate or daily rate.'
   }
   if (service.location.address.length < 3 || service.location.address.length > 200) {
-    errors.locationAddress = 'Select a service location before saving.'
+    errors.locationAddress = 'Please enter your service location.'
   }
   if (!Number.isFinite(service.location.latitude) || service.location.latitude < -90 || service.location.latitude > 90) {
     errors.latitude = 'Select a valid service location.'
@@ -89,7 +101,7 @@ const validateServiceInput = (service) => {
   if (!service.availableDays?.length || service.availableDays.length > 7
     || service.availableDays.some((day) => !AVAILABLE_DAYS.includes(day))
     || new Set(service.availableDays).size !== service.availableDays.length) {
-    errors.availableDays = 'Select at least one valid available day.'
+    errors.availableDays = 'Please select at least one valid available day.'
   }
   return errors
 }
@@ -306,6 +318,7 @@ const saveService = async (req, res, serviceId) => {
       const retainedImages = service.images.filter((image) => retainedNames.has(image.filename))
       previousImages = service.images.filter((image) => !retainedNames.has(image.filename))
       service.images = [...retainedImages, ...uploadedImageRecords(req.files)]
+      if (!service.publicId) service.publicId = randomUUID()
       if (service.images.length > 5) {
         await removeImageFiles(req.files)
         return res.status(400).json({ message: 'Upload no more than 5 service images.', errors: { images: 'Upload no more than 5 service images.' } })
@@ -315,6 +328,7 @@ const saveService = async (req, res, serviceId) => {
       service = new Service({
         ...serviceData,
         worker: worker._id,
+        publicId: randomUUID(),
         images: uploadedImageRecords(req.files),
       })
     }
@@ -374,6 +388,7 @@ module.exports = {
   getWorkerReviews,
   getWorkerService,
   getWorkerServices,
+  normalizeServiceInput,
   updateWorkerService,
   validateServiceInput,
 }

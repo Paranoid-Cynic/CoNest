@@ -20,10 +20,13 @@ import WorkerReviews from '../pages/worker/WorkerReviews.jsx'
 import WorkerSectionPage from '../pages/worker/WorkerSectionPage.jsx'
 import WorkerSettings from '../pages/worker/WorkerSettings.jsx'
 import CustomerHomepage from '../pages/customer/CustomerHomepage.jsx'
+import CustomerPortalSection from '../pages/customer/CustomerPortalSection.jsx'
 import ServiceDetails from '../pages/customer/ServiceDetails.jsx'
+import CustomerServiceListings from '../pages/customer/CustomerServiceListings.jsx'
 import ProtectedRoute from '../components/auth/ProtectedRoute.jsx'
 
 const adminSections = ['users', 'workers', 'bookings', 'reviews', 'complaints', 'notifications', 'settings']
+const customerSectionPaths = ['my-bookings', 'saved', 'messages', 'notifications', 'my-reviews', 'profile', 'settings']
 
 function AppRoutes() {
   return (
@@ -40,7 +43,11 @@ function AppRoutes() {
         </Route>
         <Route element={<ProtectedRoute roles={['customer']} />}>
           <Route path="homepage" element={<CustomerHomepage />} />
+          <Route path="homepage/services/:serviceSlug" element={<CustomerServiceListings />} />
           <Route path="service/:serviceId" element={<ServiceDetails />} />
+          {customerSectionPaths.map((path) => (
+            <Route key={path} path={path} element={<CustomerPortalSection />} />
+          ))}
         </Route>
         <Route element={<ProtectedRoute roles={['customer']} />}>
           <Route element={<CustomerLayout />} path="customer">

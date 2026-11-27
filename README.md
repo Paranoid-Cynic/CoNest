@@ -65,17 +65,18 @@ The worker dashboard provides service CRUD, booking counts, average ratings, and
 - `DELETE /api/workers/services/:serviceId` — delete an owned service and its images
 - `GET /api/workers/reviews` — list the signed-in worker's latest reviews
 
-Service image files are stored under `backend/uploads/services/`; service and image metadata are stored in MongoDB. Keep that directory on persistent storage in deployments, or replace local disk storage with an object-storage provider before using multiple API instances. The location picker searches OpenStreetMap's Nominatim service. For production map display or higher-volume geocoding, integrate Leaflet with a properly configured tile/geocoding provider and follow that provider's usage terms.
+Service image files are stored under `backend/uploads/services/`; service and image metadata are stored in MongoDB. Keep that directory on persistent storage in deployments, or replace local disk storage with an object-storage provider before using multiple API instances. The location picker uses Photon for OpenStreetMap-based address suggestions and OpenStreetMap for map previews. For production map display or higher-volume geocoding, integrate Leaflet with a properly configured tile/geocoding provider and follow that provider's usage terms.
 
 ## Customer service discovery and booking
 
 Worker-added services are only available through authenticated customer endpoints and are not included in the public landing page catalog:
 
 - `GET /api/customers/services?category=<category>` — list bookable services in one exact category
-- `GET /api/customers/services/:serviceId` — load a service, worker, rating, and recent reviews
-- `POST /api/customers/bookings` — send a booking request for a service and its associated worker
+- `GET /api/customers/services?name=<serviceName>` — list eligible providers for one exact service name
+- `GET /api/customers/services/:publicServiceId` — load a service, worker, rating, and recent reviews using its public reference
+- `POST /api/customers/bookings` — send a booking request using the service's public reference; the worker is resolved by the backend
 
-All three endpoints require a bearer token for a customer account. Booking requests are checked against the selected service's working hours, available days, price option, and existing confirmed bookings.
+These endpoints require a bearer token for a customer account. Worker-added services are discoverable from the User Portal at `/homepage`; the public landing page catalog remains unchanged. Booking requests are checked against the selected service's working hours, available days, price option, and existing confirmed bookings. Customer service responses expose public service references rather than MongoDB document or worker IDs.
 
 ## Administrator access
 

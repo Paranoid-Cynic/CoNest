@@ -16,6 +16,7 @@ test('customer service and booking endpoints reject unauthenticated visitors', a
   const { port } = server.address()
   const requests = [
     { path: '/api/customers/services?category=Home%20%26%20Household' },
+    { path: '/api/customers/services?name=Plumbing' },
     { path: '/api/customers/services/507f1f77bcf86cd799439011' },
     { path: '/api/customers/bookings', method: 'POST', body: '{}' },
   ]

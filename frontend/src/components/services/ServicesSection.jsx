@@ -3,14 +3,22 @@ import ServiceCard from './ServiceCard.jsx'
 import { serviceCategories } from '../../data/services.js'
 import './ServicesSection.css'
 
-function ServicesSection() {
+function ServicesSection({
+  id = 'services',
+  title = 'Everything Your Home Needs',
+  description = 'Explore everyday services delivered by skilled and verified local professionals.',
+  serviceLinkPrefix,
+  reveal = true,
+}) {
+  const sectionClassName = `services-section section-shell${reveal ? ' reveal' : ''}`
+
   return (
-    <section className="services-section section-shell reveal" id="services">
+    <section className={sectionClassName} id={id}>
       <div className="content-width">
         <SectionHeading
           eyebrow="Explore services"
-          title="Everything Your Home Needs"
-          description="Explore everyday services delivered by skilled and verified local professionals."
+          title={title}
+          description={description}
           align="center"
         />
         <div className="category-list">
@@ -22,7 +30,11 @@ function ServicesSection() {
               </div>
               <div className="service-grid">
                 {category.services.map((service) => (
-                  <ServiceCard key={service.slug} service={service} />
+                  <ServiceCard
+                    key={service.slug}
+                    service={service}
+                    to={serviceLinkPrefix ? `${serviceLinkPrefix}${service.slug}` : undefined}
+                  />
                 ))}
               </div>
             </div>

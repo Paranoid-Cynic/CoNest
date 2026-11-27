@@ -4,8 +4,9 @@
 }
 
 .worker-layout-header {
-  position: relative;
-  z-index: 3;
+  position: sticky;
+  z-index: 9;
+  top: 0;
   border-bottom: 1px solid var(--line);
   background: rgba(255, 255, 255, 0.96);
 }
@@ -53,9 +54,7 @@
 }
 
 .worker-layout-account {
-  gap: 16px;
-  padding-left: 18px;
-  border-left: 1px solid var(--line);
+  gap: 0;
 }
 
 .worker-menu-toggle:focus-visible,
@@ -85,11 +84,9 @@
   }
 
   .worker-layout-account {
-    padding-left: 10px;
-    gap: 10px;
+    gap: 0;
   }
 
-  .worker-layout-account .portal-account-name,
   .worker-layout-account .portal-logout span {
     display: none;
   }

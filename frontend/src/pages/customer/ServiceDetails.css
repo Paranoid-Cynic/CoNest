@@ -14,14 +14,13 @@
 .customer-detail-gallery-thumbnails img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .customer-detail-gallery-empty { display: flex; min-height: 300px; align-items: center; justify-content: center; flex-direction: column; gap: 9px; border-radius: 20px; background: linear-gradient(135deg, #efedff, #f4eee9); color: var(--violet); font-size: 0.8rem; font-weight: 750; }
 .customer-detail-panel > h1 { margin: 12px 0 5px; font-size: clamp(1.75rem, 3.2vw, 2.4rem); font-weight: 850; letter-spacing: -0.045em; overflow-wrap: anywhere; }
-.customer-detail-business { margin: 0; color: var(--muted); font-size: 0.84rem; }
-.customer-detail-worker-summary { display: flex; align-items: center; gap: 11px; margin-top: 20px; padding-top: 16px; border-top: 1px solid #f0efe9; }
+.customer-detail-worker-summary { display: flex; flex-wrap: wrap; align-items: center; gap: 11px; margin-top: 20px; padding-top: 16px; border-top: 1px solid #f0efe9; }
 .customer-detail-worker-summary > img,
 .customer-worker-avatar { display: grid; width: 43px; height: 43px; flex: 0 0 auto; place-items: center; border-radius: 50%; object-fit: cover; background: #efedff; color: var(--violet-dark); font-size: 0.82rem; font-weight: 850; }
-.customer-detail-worker-summary > div { display: grid; min-width: 0; gap: 3px; }
-.customer-detail-worker-summary > div strong { font-size: 0.82rem; }
-.customer-detail-worker-summary > div span { color: var(--muted); font-size: 0.7rem; }
-.customer-detail-rating { display: inline-flex; align-items: center; gap: 4px; margin-left: auto; color: #a57414; font-size: 0.78rem; font-weight: 850; white-space: nowrap; }
+.customer-detail-worker-summary > div { display: grid; min-width: 0; flex: 1 1 130px; gap: 4px; }
+.customer-detail-worker-summary > div strong { overflow-wrap: anywhere; font-size: 0.9rem; font-weight: 850; }
+.customer-detail-worker-summary > div span { color: var(--muted); font-size: 0.72rem; }
+.customer-detail-rating { display: inline-flex; align-items: center; gap: 5px; flex: 0 0 auto; margin-left: auto; padding: 6px 9px; border: 1px solid #f0e5c7; border-radius: 999px; background: #fffaf0; color: #946a12; font-size: 0.74rem; font-weight: 850; white-space: nowrap; }
 .customer-detail-rating small { color: var(--muted); font-size: 0.68rem; font-weight: 600; }
 .customer-detail-description { margin-top: 21px; }
 .customer-detail-description h2,
@@ -31,9 +30,11 @@
 .customer-detail-reviews h2 { margin: 0; font-size: 1rem; font-weight: 850; }
 .customer-detail-description p { margin: 8px 0 0; color: #565561; font-size: 0.84rem; line-height: 1.7; white-space: pre-line; }
 .customer-detail-facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 21px; }
-.customer-detail-facts > div { display: grid; gap: 4px; padding: 12px; border-radius: 12px; background: #faf9ff; }
-.customer-detail-facts strong { color: var(--violet-dark); font-size: 0.94rem; font-weight: 850; }
-.customer-detail-facts span { color: var(--muted); font-size: 0.68rem; line-height: 1.4; }
+.customer-detail-facts > div { display: flex; min-width: 0; align-items: center; gap: 9px; padding: 11px; border: 1px solid #f0eef8; border-radius: 12px; background: #faf9ff; }
+.customer-detail-fact-icon { display: grid; width: 34px; height: 34px; flex: 0 0 auto; place-items: center; border-radius: 10px; background: #efedff; color: var(--violet); }
+.customer-detail-facts > div > div { display: grid; min-width: 0; gap: 3px; }
+.customer-detail-facts strong { color: var(--violet-dark); font-size: 0.84rem; font-weight: 850; }
+.customer-detail-facts > div > div > span { color: var(--muted); font-size: 0.67rem; line-height: 1.4; }
 .customer-detail-availability > p { display: flex; align-items: center; gap: 7px; margin: 13px 0; color: #52515e; font-size: 0.81rem; }
 .customer-detail-availability > p svg { color: var(--violet); }
 .customer-detail-availability > p small { color: var(--muted); font-size: 0.67rem; }
@@ -99,6 +100,6 @@
   .customer-detail-panel { padding: 18px 16px; }
   .customer-detail-gallery-main img { aspect-ratio: 4 / 3; }
   .customer-detail-facts { grid-template-columns: 1fr; }
-  .customer-detail-facts > div { grid-template-columns: 90px 1fr; align-items: center; }
+  .customer-detail-facts > div { padding: 10px; }
   .customer-detail-rating { flex-wrap: wrap; justify-content: flex-end; }
 }

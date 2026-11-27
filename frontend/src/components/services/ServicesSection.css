@@ -66,6 +66,17 @@
   transition: transform 220ms ease, box-shadow 220ms ease, border-color 220ms ease;
 }
 
+.service-card--link {
+  cursor: pointer;
+  color: inherit;
+  text-decoration: none;
+}
+
+.service-card--link:focus-visible {
+  outline: 3px solid rgba(87, 80, 168, 0.35);
+  outline-offset: 3px;
+}
+
 .service-card:hover {
   transform: translateY(-5px);
   border-color: #dcd8f2;

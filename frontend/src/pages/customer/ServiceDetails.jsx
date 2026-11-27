@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { ArrowLeft, CalendarDays, Clock3, MapPin, Star } from 'lucide-react'
+import { ArrowLeft, BriefcaseBusiness, CalendarDays, Clock3, MapPin, Star } from 'lucide-react'
 import { Link, useParams } from 'react-router-dom'
 import BookingRequestForm from '../../components/customer/BookingRequestForm.jsx'
 import CustomerPortalNav from '../../components/customer/CustomerPortalNav.jsx'
@@ -80,6 +80,7 @@ function ServiceDetails() {
   }
 
   const mapUrl = `https://www.openstreetmap.org/?mlat=${service.location.latitude}&mlon=${service.location.longitude}#map=14/${service.location.latitude}/${service.location.longitude}`
+  const providerName = service.businessName?.trim() || service.worker?.name?.trim() || ''
 
   return (
     <main className="customer-service-detail-page">
@@ -90,19 +91,18 @@ function ServiceDetails() {
         </Link>
         <div className="customer-service-detail-grid">
           <div className="customer-service-detail-content">
-            <ServiceImageGallery key={service.id} images={service.images} serviceName={service.name} />
+            <ServiceImageGallery key={service.publicId} images={service.images} serviceName={service.name} />
             <section className="customer-detail-panel">
               <span className="customer-worker-service-category">{service.category}</span>
               <h1>{service.name}</h1>
-              {service.businessName && <p className="customer-detail-business">{service.businessName}</p>}
               <div className="customer-detail-worker-summary">
                 {service.worker.profileImage ? (
                   <img src={service.worker.profileImage} alt="" />
                 ) : (
-                  <span className="customer-worker-avatar" aria-hidden="true">{getInitials(service.worker.name)}</span>
+                  <span className="customer-worker-avatar" aria-hidden="true">{getInitials(providerName || 'CoNest')}</span>
                 )}
                 <div>
-                  <strong>{service.worker.name}</strong>
+                  {providerName && <strong>{providerName}</strong>}
                   <span>CoNest service professional</span>
                 </div>
                 <span className="customer-detail-rating">
@@ -118,9 +118,27 @@ function ServiceDetails() {
                 </div>
               )}
               <div className="customer-detail-facts">
-                <div><strong>{service.experienceYears}</strong><span>Years of experience</span></div>
-                <div><strong>{service.radiusKm} km</strong><span>Service radius</span></div>
-                <div><strong>{service.availableDays.length}</strong><span>Available days</span></div>
+                <div>
+                  <span className="customer-detail-fact-icon"><BriefcaseBusiness size={16} aria-hidden="true" /></span>
+                  <div>
+                    <strong>{service.experienceYears} {service.experienceYears === 1 ? 'year' : 'years'}</strong>
+                    <span>Experience</span>
+                  </div>
+                </div>
+                <div>
+                  <span className="customer-detail-fact-icon"><MapPin size={16} aria-hidden="true" /></span>
+                  <div>
+                    <strong>{service.radiusKm} km</strong>
+                    <span>Service radius</span>
+                  </div>
+                </div>
+                <div>
+                  <span className="customer-detail-fact-icon"><CalendarDays size={16} aria-hidden="true" /></span>
+                  <div>
+                    <strong>{service.availableDays.length}</strong>
+                    <span>Available days</span>
+                  </div>
+                </div>
               </div>
             </section>
 
@@ -137,8 +155,8 @@ function ServiceDetails() {
                   <span><Star size={15} fill="currentColor" aria-hidden="true" /> {service.worker.rating.toFixed(1)} · {service.worker.reviewCount} reviews</span>
                 )}
               </header>
-              {service.reviews.length ? service.reviews.map((review) => (
-                <article className="customer-detail-review" key={review.id}>
+              {service.reviews.length ? service.reviews.map((review, index) => (
+                <article className="customer-detail-review" key={`${review.date}-${review.rating}-${index}`}>
                   <div>
                     <strong>{review.customerName}</strong>
                     <time dateTime={review.date}>{formatDate(review.date)}</time>
@@ -169,7 +187,7 @@ function ServiceDetails() {
               {showBooking && (
                 <div className="customer-booking-container" ref={bookingRef}>
                   <h2>Request this service</h2>
-                  <BookingRequestForm key={service.id} service={service} />
+                  <BookingRequestForm key={service.publicId} service={service} />
                 </div>
               )}
             </section>

@@ -1,4 +1,4 @@
-import { MapPin, Star } from 'lucide-react'
+import { CalendarDays, MapPin, Star } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { getCustomerServiceImageUrl } from '../../services/customerApi.js'
 
@@ -12,7 +12,7 @@ function CustomerServiceCard({ service }) {
   const image = service.images?.[0]
 
   return (
-    <Link className="customer-worker-service-card" to={`/service/${service.id}`}>
+    <Link className="customer-worker-service-card" to={`/service/${service.publicId}`}>
       {image ? (
         <img
           className="customer-worker-service-image"
@@ -49,6 +49,10 @@ function CustomerServiceCard({ service }) {
         <p className="customer-worker-service-location">
           <MapPin size={14} aria-hidden="true" />
           {service.location.address}
+        </p>
+        <p className="customer-worker-service-availability">
+          <CalendarDays size={14} aria-hidden="true" />
+          {service.availableDays.join(', ')}
         </p>
       </div>
     </Link>

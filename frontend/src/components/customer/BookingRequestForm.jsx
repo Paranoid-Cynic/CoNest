@@ -67,8 +67,7 @@ function BookingRequestForm({ service }) {
     setError('')
     try {
       const response = await createCustomerBooking({
-        serviceId: service.id,
-        workerId: service.worker.id,
+        serviceId: service.publicId,
         date,
         time,
         rateType,

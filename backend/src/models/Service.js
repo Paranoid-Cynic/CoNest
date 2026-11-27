@@ -1,5 +1,5 @@
 const mongoose = require('mongoose')
-const { SERVICE_CATEGORIES, AVAILABLE_DAYS } = require('../constants/services')
+const { SERVICE_CATEGORIES, SERVICE_NAMES, AVAILABLE_DAYS } = require('../constants/services')
 
 const imageSchema = new mongoose.Schema(
   {
@@ -19,8 +19,9 @@ const serviceSchema = new mongoose.Schema(
       required: true,
       index: true,
     },
+    publicId: { type: String },
     businessName: { type: String, trim: true, maxlength: 100, default: '' },
-    name: { type: String, required: true, trim: true, minlength: 2, maxlength: 100 },
+    name: { type: String, required: true, trim: true, minlength: 2, maxlength: 100, enum: SERVICE_NAMES },
     description: { type: String, trim: true, maxlength: 2000, default: '' },
     category: { type: String, required: true, enum: SERVICE_CATEGORIES },
     experienceYears: { type: Number, required: true, min: 0, max: 60 },
@@ -50,5 +51,7 @@ const serviceSchema = new mongoose.Schema(
   },
   { timestamps: true, strict: true },
 )
+
+serviceSchema.index({ publicId: 1 }, { unique: true, sparse: true })
 
 module.exports = mongoose.models.Service || mongoose.model('Service', serviceSchema)
