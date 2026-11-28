@@ -1,14 +1,17 @@
 import { useCallback, useRef, useState } from 'react'
 import { Link, Outlet, useLocation, useNavigate } from 'react-router-dom'
-import { LogOut, Menu } from 'lucide-react'
+import { Bell, LogOut, Menu, MessageCircle } from 'lucide-react'
 import { useAuth } from '../context/AuthContext.jsx'
 import WorkerSidebar from '../components/worker/WorkerSidebar.jsx'
+import CountBadge from '../components/common/CountBadge.jsx'
+import { usePortalCounts } from '../context/usePortalCounts.js'
 import './WorkerLayout.css'
 
 function WorkerLayout() {
   const navigate = useNavigate()
   const { pathname } = useLocation()
   const { user, logout } = useAuth()
+  const { counts } = usePortalCounts()
   const [openPath, setOpenPath] = useState(null)
   const menuButtonRef = useRef(null)
   const menuOpen = openPath === pathname
@@ -43,6 +46,24 @@ function WorkerLayout() {
           </div>
           {user && (
             <div className="worker-layout-account">
+              <Link
+                className="portal-header-icon"
+                to="/worker/messages"
+                aria-label={`Messages${counts.unreadMessages ? `, ${counts.unreadMessages} unread` : ''}`}
+                title="Messages"
+              >
+                <MessageCircle size={19} aria-hidden="true" />
+                <CountBadge count={counts.unreadMessages} className="count-badge--nav" />
+              </Link>
+              <Link
+                className="portal-header-icon"
+                to="/worker/notifications"
+                aria-label={`Notifications${counts.unreadNotifications ? `, ${counts.unreadNotifications} unread` : ''}`}
+                title="Notifications"
+              >
+                <Bell size={19} aria-hidden="true" />
+                <CountBadge count={counts.unreadNotifications} className="count-badge--nav" />
+              </Link>
               <button className="portal-logout" type="button" onClick={handleLogout}>
                 <LogOut size={16} aria-hidden="true" />
                 <span>Log out</span>

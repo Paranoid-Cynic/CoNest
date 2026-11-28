@@ -30,6 +30,46 @@ export async function getWorkerReviews() {
   return data.reviews
 }
 
+export async function getWorkerRequests() {
+  const { data } = await api.get('/workers/requests')
+  return data.bookings
+}
+
+export async function getWorkerBookings() {
+  const { data } = await api.get('/workers/bookings')
+  return data.bookings
+}
+
+export async function updateWorkerRequest(bookingId, status) {
+  const { data } = await api.patch(`/workers/requests/${bookingId}`, { status })
+  return data
+}
+
+export async function getWorkerConversations() {
+  const { data } = await api.get('/workers/conversations')
+  return data.conversations
+}
+
+export async function createWorkerConversation(bookingId) {
+  const { data } = await api.post('/workers/conversations', { bookingId })
+  return data.conversation
+}
+
+export async function getWorkerMessages(conversationId) {
+  const { data } = await api.get(`/workers/conversations/${conversationId}/messages`)
+  return data.messages
+}
+
+export async function sendWorkerMessage(conversationId, text) {
+  const { data } = await api.post(`/workers/conversations/${conversationId}/messages`, { text })
+  return data.message
+}
+
+export async function markWorkerConversationRead(conversationId) {
+  const { data } = await api.patch(`/workers/conversations/${conversationId}/read`)
+  return data
+}
+
 export async function getWorkerService(serviceId) {
   const { data } = await api.get(`/workers/services/${serviceId}`)
   return data.service

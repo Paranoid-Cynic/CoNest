@@ -14,6 +14,8 @@ import {
 } from 'lucide-react'
 import { NavLink, useLocation, useNavigate } from 'react-router-dom'
 import { useAuth } from '../../context/AuthContext.jsx'
+import CountBadge from '../common/CountBadge.jsx'
+import { usePortalCounts } from '../../context/usePortalCounts.js'
 import './CustomerPortalNav.css'
 
 const customerPages = [
@@ -31,6 +33,7 @@ function CustomerPortalNav() {
   const navigate = useNavigate()
   const { pathname } = useLocation()
   const { logout } = useAuth()
+  const { counts } = usePortalCounts()
   const [openPath, setOpenPath] = useState(null)
   const isMenuOpen = openPath === pathname
   const menuButtonRef = useRef(null)
@@ -104,6 +107,24 @@ function CustomerPortalNav() {
           </button>
         </div>
         <div className="customer-nav-actions">
+          <NavLink
+            className="portal-header-icon"
+            to="/messages"
+            aria-label={`Messages${counts.unreadMessages ? `, ${counts.unreadMessages} unread` : ''}`}
+            title="Messages"
+          >
+            <MessageCircle size={19} aria-hidden="true" />
+            <CountBadge count={counts.unreadMessages} className="count-badge--nav" />
+          </NavLink>
+          <NavLink
+            className="portal-header-icon"
+            to="/notifications"
+            aria-label={`Notifications${counts.unreadNotifications ? `, ${counts.unreadNotifications} unread` : ''}`}
+            title="Notifications"
+          >
+            <Bell size={19} aria-hidden="true" />
+            <CountBadge count={counts.unreadNotifications} className="count-badge--nav" />
+          </NavLink>
           <button type="button" className="customer-logout" onClick={handleLogout}>
             <LogOut aria-hidden="true" size={17} /> <span>Logout</span>
           </button>
@@ -144,18 +165,26 @@ function CustomerPortalNav() {
           </button>
         </div>
         <nav className="customer-sidebar-links" aria-label="User pages">
-          {customerPages.map(({ label, path, Icon }) => (
-            <NavLink
-              key={path}
-              to={path}
-              end={path !== '/homepage'}
-              className={({ isActive }) => `customer-sidebar-link${isActive ? ' is-active' : ''}`}
-              onClick={closeMenu}
-            >
-              <Icon size={18} strokeWidth={1.8} aria-hidden="true" />
-              <span>{label}</span>
-            </NavLink>
-          ))}
+          {customerPages.map(({ label, path, Icon }) => {
+            const count = path === '/messages'
+              ? counts.unreadMessages
+              : path === '/notifications'
+                ? counts.unreadNotifications
+                : 0
+            return (
+              <NavLink
+                key={path}
+                to={path}
+                end={path !== '/homepage'}
+                className={({ isActive }) => `customer-sidebar-link${isActive ? ' is-active' : ''}`}
+                onClick={closeMenu}
+              >
+                <Icon size={18} strokeWidth={1.8} aria-hidden="true" />
+                <span className="customer-sidebar-link-label">{label}</span>
+                <CountBadge count={count} />
+              </NavLink>
+            )
+          })}
         </nav>
       </aside>
     </>

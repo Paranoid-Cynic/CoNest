@@ -29,6 +29,8 @@ function BookingRequestForm({ service }) {
   const [date, setDate] = useState('')
   const [time, setTime] = useState('')
   const [duration, setDuration] = useState('1')
+  const [serviceAddress, setServiceAddress] = useState(service.location.address || '')
+  const [instructions, setInstructions] = useState('')
   const [error, setError] = useState('')
   const [saving, setSaving] = useState(false)
   const [success, setSuccess] = useState('')
@@ -72,6 +74,8 @@ function BookingRequestForm({ service }) {
         time,
         rateType,
         duration: numericDuration,
+        serviceAddress,
+        instructions,
       })
       setSuccess(response.message)
     } catch (requestError) {
@@ -120,6 +124,14 @@ function BookingRequestForm({ service }) {
       <label>
         <span>Duration ({rateType === 'hourly' ? 'hours' : 'days'})</span>
         <input type="number" min="1" max={maxDuration} step="1" value={duration} onChange={(event) => setDuration(event.target.value)} required />
+      </label>
+      <label>
+        <span>Service address</span>
+        <input type="text" maxLength="300" value={serviceAddress} onChange={(event) => setServiceAddress(event.target.value)} required />
+      </label>
+      <label>
+        <span>Additional instructions <small>Optional</small></span>
+        <textarea maxLength="1000" rows="3" value={instructions} onChange={(event) => setInstructions(event.target.value)} />
       </label>
       <div className="customer-booking-total">
         <span>Estimated total</span>

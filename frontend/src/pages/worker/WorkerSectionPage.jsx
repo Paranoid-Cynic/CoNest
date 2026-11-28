@@ -1,4 +1,7 @@
 import PlaceholderPage from '../../components/common/PlaceholderPage.jsx'
+import WorkerRequests from './WorkerRequests.jsx'
+import WorkerBookings from './WorkerBookings.jsx'
+import NotificationsList from '../../components/notifications/NotificationsList.jsx'
 
 const sectionContent = {
   requests: {
@@ -24,6 +27,11 @@ const sectionContent = {
 }
 
 function WorkerSectionPage({ section }) {
+  if (section === 'requests') return <WorkerRequests />
+  if (section === 'bookings') return <WorkerBookings />
+  if (section === 'notifications') {
+    return <main className="worker-portal-main"><NotificationsList role="worker" /></main>
+  }
   const content = sectionContent[section]
 
   return <PlaceholderPage title={content.title} description={content.description} />

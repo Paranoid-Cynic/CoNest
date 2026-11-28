@@ -6,17 +6,21 @@ import {
   CalendarDays,
   ClipboardList,
   LayoutDashboard,
+  MessageCircle,
   Settings,
   Star,
   UserRound,
   X,
 } from 'lucide-react'
 import './WorkerSidebar.css'
+import CountBadge from '../common/CountBadge.jsx'
+import { usePortalCounts } from '../../context/usePortalCounts.js'
 
 const workerPages = [
   { label: 'Dashboard', path: 'dashboard', Icon: LayoutDashboard },
   { label: 'Profile', path: 'profile', Icon: UserRound },
   { label: 'Requests', path: 'requests', Icon: ClipboardList },
+  { label: 'Messages', path: 'messages', Icon: MessageCircle },
   { label: 'Bookings', path: 'bookings', Icon: BriefcaseBusiness },
   { label: 'Calendar', path: 'calendar', Icon: CalendarDays },
   { label: 'Reviews', path: 'reviews', Icon: Star },
@@ -25,6 +29,7 @@ const workerPages = [
 ]
 
 function WorkerSidebar({ isOpen, onClose, returnFocusRef }) {
+  const { counts } = usePortalCounts()
   const closeButtonRef = useRef(null)
   const panelRef = useRef(null)
 
@@ -105,20 +110,30 @@ function WorkerSidebar({ isOpen, onClose, returnFocusRef }) {
           </button>
         </div>
         <nav className="worker-sidebar-links" aria-label="Worker pages">
-          {workerPages.map(({ label, path, Icon }) => (
-            <NavLink
-              key={path}
-              to={`/worker/${path}`}
-              end
-              className={({ isActive }) =>
-                `worker-sidebar-link${isActive ? ' is-active' : ''}`
-              }
-              onClick={onClose}
-            >
-              <Icon size={18} strokeWidth={1.8} aria-hidden="true" />
-              <span>{label}</span>
-            </NavLink>
-          ))}
+          {workerPages.map(({ label, path, Icon }) => {
+            const count = path === 'requests'
+              ? counts.pendingRequests
+              : path === 'messages'
+                ? counts.unreadMessages
+                : path === 'notifications'
+                  ? counts.unreadNotifications
+                  : 0
+            return (
+              <NavLink
+                key={path}
+                to={`/worker/${path}`}
+                end
+                className={({ isActive }) =>
+                  `worker-sidebar-link${isActive ? ' is-active' : ''}`
+                }
+                onClick={onClose}
+              >
+                <Icon size={18} strokeWidth={1.8} aria-hidden="true" />
+                <span className="worker-sidebar-link-label">{label}</span>
+                <CountBadge count={count} />
+              </NavLink>
+            )
+          })}
         </nav>
       </aside>
     </>

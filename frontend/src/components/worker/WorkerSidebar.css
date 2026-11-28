@@ -105,6 +105,10 @@
   transition: color 160ms ease, background-color 160ms ease, border-color 160ms ease;
 }
 
+.worker-sidebar-link-label {
+  flex: 1;
+}
+
 .worker-sidebar-link:hover {
   background: #f7f6ff;
   color: var(--violet);

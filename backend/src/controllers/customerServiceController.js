@@ -3,6 +3,7 @@ const mongoose = require('mongoose')
 const Booking = require('../models/Booking')
 const Review = require('../models/Review')
 const Service = require('../models/Service')
+const Notification = require('../models/Notification')
 const {
   SERVICE_CATEGORIES,
   SERVICE_CATEGORY_BY_NAME,
@@ -240,6 +241,11 @@ const isScheduleAvailable = (date, duration, rateType, availableDays) => {
 
 const createCustomerBooking = async (req, res) => {
   const { serviceId, date, time, rateType } = req.body || {}
+  if (req.body?.instructions !== undefined && typeof req.body.instructions !== 'string') {
+    return res.status(400).json({ message: 'Booking instructions must be text.' })
+  }
+  const serviceAddress = typeof req.body?.serviceAddress === 'string' ? req.body.serviceAddress.trim() : ''
+  const instructions = typeof req.body?.instructions === 'string' ? req.body.instructions.trim() : ''
   const duration = Number(req.body?.duration)
 
   if (typeof serviceId !== 'string' || !serviceId.trim() || serviceId.length > 100) {
@@ -251,6 +257,9 @@ const createCustomerBooking = async (req, res) => {
   }
   if (typeof date !== 'string' || typeof time !== 'string' || !timePattern.test(time)) {
     return res.status(400).json({ message: 'Choose a valid booking date and time.' })
+  }
+  if (serviceAddress.length < 4 || serviceAddress.length > 300 || instructions.length > 1000) {
+    return res.status(400).json({ message: 'Enter a valid service address and keep instructions under 1000 characters.' })
   }
 
   try {
@@ -305,12 +314,28 @@ const createCustomerBooking = async (req, res) => {
       duration,
       timeZone: service.timeZone || 'UTC',
       amount: Math.round(rate * duration * 100) / 100,
+      serviceAddress,
+      instructions,
     })
+    try {
+      await Notification.create({
+        recipient: service.worker.user._id,
+        booking: booking._id,
+        type: 'booking_request',
+        title: 'New booking request',
+        body: `${req.user.fullName} requested ${service.name}.`,
+      })
+    } catch (notificationError) {
+      console.error('Booking was created but worker notification could not be saved:', notificationError)
+    }
     return res.status(201).json({
       message: 'Your booking request has been sent to the worker.',
       booking: { status: booking.status },
     })
   } catch (error) {
+    if (error?.code === 11000) {
+      return res.status(409).json({ message: 'You already have a pending request for this service.' })
+    }
     if (error?.name === 'ValidationError') {
       const message = Object.values(error.errors)[0]?.message
       return res.status(400).json({ message: message || 'Please check the booking details.' })

@@ -16,8 +16,15 @@ const bookingSchema = new mongoose.Schema(
     duration: { type: Number, required: true, min: 1, max: 30 },
     timeZone: { type: String, required: true },
     amount: { type: Number, min: 0 },
+    serviceAddress: { type: String, trim: true, maxlength: 300, default: '' },
+    instructions: { type: String, trim: true, maxlength: 1000, default: '' },
   },
   { timestamps: true, strict: true },
+)
+
+bookingSchema.index(
+  { service: 1, customer: 1 },
+  { unique: true, partialFilterExpression: { status: 'pending' } },
 )
 
 module.exports = mongoose.models.Booking || mongoose.model('Booking', bookingSchema)

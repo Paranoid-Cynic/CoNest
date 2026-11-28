@@ -19,6 +19,7 @@ import WorkerProfile from '../pages/worker/WorkerProfile.jsx'
 import WorkerReviews from '../pages/worker/WorkerReviews.jsx'
 import WorkerSectionPage from '../pages/worker/WorkerSectionPage.jsx'
 import WorkerSettings from '../pages/worker/WorkerSettings.jsx'
+import WorkerMessages from '../pages/worker/WorkerMessages.jsx'
 import CustomerHomepage from '../pages/customer/CustomerHomepage.jsx'
 import CustomerPortalSection from '../pages/customer/CustomerPortalSection.jsx'
 import ServiceDetails from '../pages/customer/ServiceDetails.jsx'
@@ -63,6 +64,7 @@ function AppRoutes() {
             <Route element={<AddService />} path="add-service/:serviceId" />
             <Route element={<WorkerProfile />} path="profile" />
             <Route element={<WorkerSectionPage section="requests" />} path="requests" />
+            <Route element={<WorkerMessages />} path="messages" />
             <Route element={<WorkerSectionPage section="bookings" />} path="bookings" />
             <Route element={<WorkerSectionPage section="calendar" />} path="calendar" />
             <Route element={<WorkerReviews />} path="reviews" />

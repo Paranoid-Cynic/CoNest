@@ -10,6 +10,40 @@
   padding: 48px 20px;
 }
 
+.customer-bookings-content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  padding: 38px 0 54px;
+}
+
+.customer-bookings-heading {
+  width: min(100% - 40px, 900px);
+  margin-bottom: 22px;
+}
+
+.customer-bookings-heading .customer-section-icon {
+  margin-bottom: 14px;
+}
+
+.customer-bookings-heading .customer-section-eyebrow {
+  margin: 0 0 7px;
+}
+
+.customer-bookings-heading h1 {
+  margin: 0;
+  color: var(--ink);
+  font-size: clamp(1.7rem, 5vw, 2.2rem);
+  font-weight: 850;
+  letter-spacing: -0.04em;
+}
+
+.customer-bookings-heading .customer-section-description {
+  max-width: 100%;
+  margin: 8px 0 0;
+}
+
 .customer-section-card {
   width: min(100%, 560px);
   padding: clamp(28px, 6vw, 52px);

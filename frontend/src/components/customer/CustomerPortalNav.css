@@ -21,6 +21,25 @@
 .customer-brand-group { display: flex; align-items: center; gap: 14px; }
 .customer-brand { gap: 10px; font-size: 1.28rem; font-weight: 800; }
 .customer-nav-actions { display: flex; align-items: center; gap: 10px; }
+.customer-nav-actions .portal-header-icon {
+  position: relative;
+  display: inline-grid;
+  width: 41px;
+  height: 41px;
+  flex: 0 0 auto;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  background: #fff;
+  color: var(--violet);
+  transition: background-color 160ms ease, border-color 160ms ease, transform 160ms ease;
+}
+.customer-nav-actions .portal-header-icon:hover {
+  transform: translateY(-1px);
+  border-color: #d7d2f3;
+  background: #f7f6ff;
+  color: var(--violet-dark);
+}
 .customer-menu-toggle {
   width: 42px;
   height: 42px;
@@ -36,6 +55,7 @@
 .customer-brand:focus-visible,
 .customer-menu-toggle:focus-visible,
 .customer-logout:focus-visible,
+.customer-nav-actions .portal-header-icon:focus-visible,
 .customer-sidebar-close:focus-visible,
 .customer-sidebar-link:focus-visible { outline: 3px solid rgba(87, 80, 168, 0.35); outline-offset: 3px; }
 
@@ -74,6 +94,7 @@
 .customer-sidebar-close:hover { transform: translateY(-1px); border-color: #d7d2f3; background: #f7f6ff; }
 .customer-sidebar-links { display: grid; gap: 5px; padding-top: 20px; }
 .customer-sidebar-link { display: flex; min-height: 46px; align-items: center; gap: 13px; padding: 0 12px; border: 1px solid transparent; border-radius: 12px; color: var(--muted); font-size: 0.9rem; font-weight: 600; transition: color 160ms ease, background-color 160ms ease, border-color 160ms ease; }
+.customer-sidebar-link-label { flex: 1; }
 .customer-sidebar-link:hover { background: #f7f6ff; color: var(--violet); }
 .customer-sidebar-link.is-active { border-color: #e6e3fa; background: var(--lavender); color: var(--violet-dark); font-weight: 700; }
 
@@ -81,10 +102,13 @@
   .customer-nav { padding: 0 16px; }
   .customer-brand-group { gap: 10px; }
   .customer-logout { padding: 8px 10px; }
+  .customer-nav-actions { gap: 7px; }
+  .customer-nav-actions .portal-header-icon { width: 37px; height: 37px; border-radius: 11px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .customer-menu-toggle,
+  .customer-nav-actions .portal-header-icon,
   .customer-sidebar-overlay,
   .customer-sidebar,
   .customer-sidebar-close,

@@ -19,6 +19,14 @@ test('customer service and booking endpoints reject unauthenticated visitors', a
     { path: '/api/customers/services?name=Plumbing' },
     { path: '/api/customers/services/507f1f77bcf86cd799439011' },
     { path: '/api/customers/bookings', method: 'POST', body: '{}' },
+    { path: '/api/customers/bookings' },
+    { path: '/api/customers/conversations' },
+    { path: '/api/customers/conversations/507f1f77bcf86cd799439011/messages' },
+    { path: '/api/customers/conversations/507f1f77bcf86cd799439011/messages', method: 'POST', body: '{"text":"hello"}' },
+    { path: '/api/customers/conversations/507f1f77bcf86cd799439011/read', method: 'PATCH' },
+    { path: '/api/customers/portal-counts' },
+    { path: '/api/customers/notifications' },
+    { path: '/api/customers/notifications/read', method: 'PATCH' },
   ]
   for (const request of requests) {
     const response = await fetch(`http://127.0.0.1:${port}${request.path}`, request)

@@ -1,0 +1,236 @@
+.worker-request-list {
+  display: grid;
+  gap: 16px;
+}
+
+.worker-request-card {
+  padding: 22px;
+}
+
+.worker-request-card-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.worker-request-customer {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 12px;
+}
+
+.worker-request-avatar {
+  display: grid;
+  width: 43px;
+  height: 43px;
+  flex: 0 0 43px;
+  place-items: center;
+  border-radius: 50%;
+  background: #f0eeff;
+  color: var(--violet);
+}
+
+.worker-request-customer h2 {
+  margin: 0;
+  font-size: 0.97rem;
+  font-weight: 850;
+}
+
+.worker-request-customer p {
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-size: 0.73rem;
+  overflow-wrap: anywhere;
+}
+
+.worker-request-pending {
+  padding: 6px 10px;
+  border: 1px solid #efd9b7;
+  border-radius: 999px;
+  background: #fff8eb;
+  color: #885d19;
+  font-size: 0.66rem;
+  font-weight: 800;
+}
+
+.worker-request-service {
+  display: grid;
+  gap: 3px;
+  margin: 17px 0 14px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: #f8f7ff;
+}
+
+.worker-request-service span {
+  color: var(--violet);
+  font-size: 0.64rem;
+  font-weight: 850;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.worker-request-service strong {
+  font-size: 0.85rem;
+}
+
+.worker-request-service small {
+  color: var(--muted);
+  font-size: 0.69rem;
+}
+
+.worker-request-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 18px;
+}
+
+.worker-request-facts span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #555363;
+  font-size: 0.73rem;
+}
+
+.worker-request-facts svg {
+  flex: 0 0 auto;
+  color: var(--violet);
+}
+
+.worker-request-budget {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 15px;
+  padding-top: 12px;
+  border-top: 1px solid #f0eff3;
+}
+
+.worker-request-budget span {
+  color: var(--muted);
+  font-size: 0.76rem;
+}
+
+.worker-request-budget strong {
+  font-size: 1rem;
+}
+
+.worker-request-instructions {
+  margin-top: 12px;
+  padding: 11px 13px;
+  border-left: 3px solid #e8c2ad;
+  background: #fffaf6;
+}
+
+.worker-request-instructions strong {
+  font-size: 0.72rem;
+}
+
+.worker-request-instructions p {
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-size: 0.75rem;
+  line-height: 1.55;
+  white-space: pre-wrap;
+}
+
+.worker-request-actions,
+.worker-request-actions > div {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.worker-request-actions {
+  justify-content: space-between;
+  margin-top: 17px;
+}
+
+.worker-request-actions button {
+  display: inline-flex;
+  min-height: 40px;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 0 13px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  font: inherit;
+  font-size: 0.75rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.worker-request-actions button:disabled {
+  cursor: wait;
+  opacity: 0.6;
+}
+
+.worker-request-message {
+  border-color: #dcd9f1 !important;
+  background: #fff;
+  color: var(--violet);
+}
+
+.worker-request-decline {
+  border-color: #efcfc4 !important;
+  background: #fff4ef;
+  color: #8d4b38;
+}
+
+.worker-request-accept {
+  background: var(--violet);
+  color: #fff;
+}
+
+.worker-request-accept:hover:not(:disabled) {
+  background: var(--violet-dark);
+}
+
+.worker-request-empty {
+  display: grid;
+  justify-items: center;
+  padding: 50px 20px;
+  color: var(--violet);
+  text-align: center;
+}
+
+.worker-request-empty h2 {
+  margin: 14px 0 5px;
+  color: var(--ink);
+  font-size: 1rem;
+}
+
+.worker-request-empty p {
+  max-width: 370px;
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.8rem;
+  line-height: 1.6;
+}
+
+@media (max-width: 560px) {
+  .worker-request-card {
+    padding: 17px 15px;
+  }
+
+  .worker-request-card-header {
+    flex-direction: column;
+  }
+
+  .worker-request-actions,
+  .worker-request-actions > div {
+    align-items: stretch;
+  }
+
+  .worker-request-actions {
+    flex-direction: column;
+  }
+
+  .worker-request-actions > div button {
+    flex: 1;
+  }
+}
